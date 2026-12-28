@@ -190,12 +190,12 @@ mod tests {
 
     #[test]
     fn un_programme_ecarte_reste_l_outil() {
-        let ici = Path::new(r"C:\Outil\Pushgun.exe");
+        let ici = Path::new(r"C:\Outil\Atelier.exe");
         let est = |image: &str| est_l_outil(Path::new(image), ici);
-        assert!(est(r"C:\Outil\Pushgun.exe"));
-        assert!(est(r"C:\Outil\pushgun.exe.4182730.ancien"));
-        assert!(!est(r"C:\Outil\Pushgun.exe.copie"));
+        assert!(est(r"C:\Outil\Atelier.exe"));
+        assert!(est(r"C:\Outil\atelier.exe.4182730.ancien"));
+        assert!(!est(r"C:\Outil\Atelier.exe.copie"));
         assert!(!est(r"C:\Outil\Autre.exe"));
-        assert!(!est(r"C:\Ailleurs\Pushgun.exe.4182730.ancien"));
+        assert!(!est(r"C:\Ailleurs\Atelier.exe.4182730.ancien"));
     }
 }
