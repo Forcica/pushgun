@@ -1,0 +1,67 @@
+import { expect, test } from './base.ts'
+
+test.describe('les détails', () => {
+  test('fiche : seul ce qui change est envoyé', async ({ e }) => {
+    await e.ouvrir('jour')
+    await e.onglet('fiche').click()
+    const enregistrer = e.page.locator('[data-principal]')
+    const titre = e.page.getByLabel(e.dit('fiche.titre'), { exact: true })
+    await expect(titre).toHaveValue('Armes')
+    await expect(enregistrer).toBeDisabled()
+    await titre.fill('')
+    await expect(e.page.getByText(e.dit('fiche.titre_vide'))).toBeVisible()
+    await titre.fill('ж'.repeat(100))
+    await expect(titre).toHaveValue('ж'.repeat(64))
+    await titre.fill('Armes blanches')
+    await e.page.getByLabel(e.dit('fiche.etiquettes')).selectOption({ label: 'Arme' })
+    await enregistrer.click()
+    await expect(e.page.getByRole('heading', { level: 2, name: 'Armes blanches' })).toBeVisible()
+    await expect(e.titre).toHaveText('Armes')
+    await expect(enregistrer).toHaveText(e.dit('fiche.enregistrer'))
+    await expect(enregistrer).toBeDisabled()
+    const [, modification] = (await e.appels('modifierFiche'))[0] as [
+      string,
+      Record<string, unknown>,
+    ]
+    expect(Object.keys(modification).sort()).toEqual(['etiquettes', 'titre'])
+    expect(modification.etiquettes).toContain('Weapon')
+    await e.bouton('fiche.changer_image').click()
+    await enregistrer.click()
+    await expect.poll(async () => (await e.appels('modifierFiche')).length).toBe(2)
+    expect((await e.appels('modifierFiche'))[1]![1]).toEqual({ image: 'C:\\images\\foret.png' })
+  })
+
+  test('le brouillon des détails reste, et l’onglet le montre', async ({ e }) => {
+    await e.ouvrir('jour')
+    await e.onglet('fiche').click()
+    const titre = e.page.getByLabel(e.dit('fiche.titre'), { exact: true })
+    const avant = await e.page.locator('.fiche img').getAttribute('src')
+    await expect(titre).toBeEnabled()
+    await titre.fill('Armes blanches')
+    await e.page.getByLabel(e.dit('fiche.etiquettes')).selectOption({ label: 'Arme' })
+    await e.page.getByLabel(e.dit('fiche.qui_voit')).selectOption('public')
+    await e.bouton('fiche.changer_image').click()
+    await expect(e.page.getByText('foret.png')).toBeVisible()
+    await expect(e.page.getByText('Pas encore enregistré.')).toBeVisible()
+
+    await e.onglet('changements').click()
+    const point = e.onglet('fiche').getByRole('img', { name: 'Pas encore enregistré.' })
+    await expect(point).toBeVisible()
+    await e.content('Sons').click()
+    await expect(point).toHaveCount(0)
+    await e.content('Armes').click()
+    await e.onglet('fiche').click()
+    await expect(titre).toHaveValue('Armes blanches')
+    await expect(e.page.getByLabel(e.dit('fiche.etiquettes'))).toHaveValue('Weapon')
+    await expect(e.page.getByLabel(e.dit('fiche.qui_voit'))).toHaveValue('public')
+    await expect(e.page.locator('.fiche img')).not.toHaveAttribute('src', avant!)
+
+    await e.principal.click()
+    await e.onglet('changements').click()
+    await e.onglet('fiche').click()
+    await expect(e.principal).toBeDisabled()
+    await expect(e.page.getByText('Enregistré sur le Workshop.')).toBeVisible()
+    await expect(point).toHaveCount(0)
+    await expect.poll(() => e.appels('modifierFiche')).toHaveLength(1)
+  })
+})

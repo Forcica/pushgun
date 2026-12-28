@@ -1,0 +1,40 @@
+[package]
+name = "mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+coeur = { path = "../coeur" }
+moteur = { path = "../moteur" }
+steam = { path = "../steam" }
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64 = "0.23"
+chrono = { version = "0.4", default-features = false }
+rmcp = { version = "3.17", default-features = false, features = ["server", "transport-io"] }
+tokio = { version = "1", default-features = false, features = ["io-util", "net", "rt", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_Threading", "Win32_Storage_Packaging_Appx"] }
+
+[dev-dependencies]
+crc32fast = "1"
+tempfile = "3"
+
+[[test]]
+name = "droits"
+path = "tests/droits/main.rs"
+harness = false
+
+[[test]]
+name = "attaques"
+path = "tests/attaques/main.rs"
+harness = false
+
+[[test]]
+name = "reponses"
+path = "tests/reponses/main.rs"
+harness = false

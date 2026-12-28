@@ -1,0 +1,550 @@
+{
+  "erreur": {
+    "annule": {
+      "titre": "Arrêté",
+      "detail": "Ton dossier n'a pas changé."
+    },
+    "inattendu": {
+      "titre": "L'outil n'a pas pu finir",
+      "detail": "Réessaie. Si cela continue, copie le message technique dans un signalement."
+    },
+    "dossier_absent": {
+      "titre": "Dossier introuvable",
+      "detail": "« {nom} » n'est plus à sa place. Remets-le, ou montre où il est."
+    },
+    "racine_absente": {
+      "titre": "Le dossier de tes Contents est introuvable",
+      "detail": "{dossier} n'est pas accessible. Branche le disque, ou choisis un autre dossier."
+    },
+    "aucun_dossier": {
+      "titre": "Tu n'as pas encore choisi de dossier",
+      "detail": "Choisis le dossier où sont tes Contents."
+    },
+    "pas_de_content": {
+      "titre": "Il n'y a pas de Content dans ce dossier",
+      "detail": "Un Content contient un dossier materials, models, sound, maps, particles ou resource. Choisis-le, ou choisis le dossier qui contient tes Contents."
+    },
+    "dossier_occupe": {
+      "titre": "Ce dossier n'est pas vide",
+      "detail": "Choisis un dossier vide, ou un autre nom."
+    },
+    "dossier_vide": {
+      "titre": "Ton dossier est vide",
+      "detail": "Il n'y a rien à publier. Télécharge la version en ligne pour le remplir."
+    },
+    "dossier_change": {
+      "titre": "Des fichiers changent encore",
+      "detail": "Un programme écrit dans ce dossier. Attends qu'il ait fini, puis réessaie."
+    },
+    "fichier_ouvert": {
+      "titre": "Un autre programme utilise ce fichier",
+      "detail": "Ferme GMod, Blender ou le programme qui l'a ouvert, puis réessaie. Ton dossier n'a pas changé."
+    },
+    "fichier_protege": {
+      "titre": "Windows refuse l'accès à ce fichier",
+      "detail": "Le fichier est protégé ou en lecture seule. Change ses droits, puis réessaie."
+    },
+    "place_prise_dossier": {
+      "titre": "Un dossier porte le nom d'un fichier",
+      "detail": "Renomme ou déplace ce dossier, puis télécharge de nouveau. Rien n'a changé dans ton dossier."
+    },
+    "place_prise_fichier": {
+      "titre": "Un fichier porte le nom d'un dossier",
+      "detail": "Renomme ou déplace ce fichier, puis télécharge de nouveau. Rien n'a changé dans ton dossier."
+    },
+    "disque_plein": {
+      "titre": "Il n'y a plus de place sur {disque}",
+      "detail": "Libère de la place, puis réessaie. Ton dossier n'a pas changé."
+    },
+    "disque_plein_manque": {
+      "titre": "Il manque {manque} sur {disque}",
+      "detail": "Libère de la place, puis réessaie. Ton dossier n'a pas changé."
+    },
+    "disque_plein_steam": {
+      "titre": "Steam n'a plus de place sur le disque",
+      "detail": "Libère de la place, puis réessaie. Ton dossier n'a pas changé."
+    },
+    "trop_gros": {
+      "titre": "« {nom} » dépasse {limite}",
+      "detail": "Il pèse {taille}. Retire au moins {surplus}."
+    },
+    "nom_trop_long": {
+      "titre": "Ce nom de fichier est trop long",
+      "detail": "Raccourcis le nom du fichier ou de ses dossiers, puis réessaie."
+    },
+    "nom_interdit": {
+      "titre": "Ce nom de fichier ne peut pas être publié",
+      "detail": "Il contient un caractère interdit par Windows. Change-le, puis réessaie."
+    },
+    "nom_fin_interdite": {
+      "titre": "Ce nom de fichier ne peut pas être publié",
+      "detail": "Un nom ne peut pas finir par un point ou une espace. Change-le, puis réessaie."
+    },
+    "nom_reserve": {
+      "titre": "Ce nom de fichier ne peut pas être publié",
+      "detail": "Windows garde ce nom pour lui. Change-le, puis réessaie."
+    },
+    "collision_casse": {
+      "titre": "Deux fichiers portent le même nom",
+      "detail": "« {a} » et « {b} » sont le même fichier pour GMod. Renomme ou retire l'un des deux."
+    },
+    "lien": {
+      "titre": "Ton dossier contient un raccourci vers un autre endroit",
+      "detail": "Remplace-le par les vrais fichiers, ou retire-le."
+    },
+    "addon_json_illisible": {
+      "titre": "Le fichier addon.json de ce dossier est abîmé",
+      "detail": "Il contient la liste des fichiers à ne pas publier. Corrige-le, ou retire cette liste."
+    },
+    "fichier_exclu": {
+      "titre": "Tu as choisi de ne pas publier ce fichier",
+      "detail": "Il est dans la liste « ignore » du fichier addon.json. Retire-le de cette liste pour reprendre la version en ligne."
+    },
+    "apercu_impossible": {
+      "titre": "Aperçu impossible",
+      "detail": "Le fichier est peut-être abîmé."
+    },
+    "telechargement_abime": {
+      "titre": "La version reçue est abîmée",
+      "detail": "Un fichier est arrivé incomplet. Ton dossier n'a pas changé."
+    },
+    "chemin_dangereux": {
+      "titre": "La version en ligne contient un nom de fichier dangereux",
+      "detail": "Rien n'a été écrit dans ton dossier. Préviens la personne qui publie ce Content."
+    },
+    "versions_sans_arret": {
+      "titre": "De nouvelles versions arrivent sans arrêt",
+      "detail": "Attends quelques minutes, puis réessaie."
+    },
+    "reprise_necessaire": {
+      "titre": "Un téléchargement a été interrompu",
+      "detail": "Ferme l'outil et rouvre-le : il le terminera."
+    },
+    "reprise_impossible": {
+      "titre": "Un téléchargement interrompu ne peut pas être terminé",
+      "detail": "Vérifie ce Content, puis télécharge-le à nouveau."
+    },
+    "reprise_en_attente": {
+      "titre": "Un téléchargement a été coupé",
+      "detail": "En mode lecture, l'outil n'y touche pas. Ouvre-le normalement : il le finira."
+    },
+    "retour_incomplet": {
+      "titre": "Le téléchargement s'est arrêté au milieu",
+      "detail": "Ferme l'outil et rouvre-le : il remettra ton dossier en ordre. Tes anciens fichiers sont dans les sauvegardes."
+    },
+    "retour_incomplet_ouvert": {
+      "titre": "Le téléchargement s'est arrêté au milieu",
+      "detail": "Un autre programme utilise un fichier. Ferme ce programme, puis rouvre l'outil : il remettra ton dossier en ordre. Tes anciens fichiers sont dans les sauvegardes."
+    },
+    "retour_incomplet_protege": {
+      "titre": "Le téléchargement s'est arrêté au milieu",
+      "detail": "Windows refuse l'accès à un fichier. Change ses droits, puis rouvre l'outil : il remettra ton dossier en ordre. Tes anciens fichiers sont dans les sauvegardes."
+    },
+    "retour_incomplet_plein": {
+      "titre": "Le téléchargement s'est arrêté au milieu",
+      "detail": "Il n'y a plus de place sur le disque. Libère de la place, puis rouvre l'outil : il remettra ton dossier en ordre. Tes anciens fichiers sont dans les sauvegardes."
+    },
+    "rien_a_publier": {
+      "titre": "Rien à publier",
+      "detail": "Ton dossier et le Workshop sont identiques."
+    },
+    "jamais_compare": {
+      "titre": "Ce Content n'a pas encore été vérifié",
+      "detail": "L'outil doit d'abord lire la version en ligne."
+    },
+    "conflit": {
+      "titre": "{n, plural, one {# choix à faire} other {# choix à faire}}",
+      "detail": "Choisis la version à garder. Rien n'a changé dans ton dossier."
+    },
+    "plus_recent": {
+      "titre": "Une version plus récente est en ligne",
+      "detail": "Rien n'est parti. Télécharge cette version d'abord."
+    },
+    "plus_recent_version": {
+      "titre": "La version {version} a été publiée avant toi",
+      "detail": "Rien n'est parti. Télécharge cette version d'abord."
+    },
+    "plus_recent_auteur": {
+      "titre": "{auteur} a publié la version {version} avant toi",
+      "detail": "Rien n'est parti. Télécharge cette version d'abord."
+    },
+    "choix_depasses": {
+      "titre": "Une nouvelle version vient d'arriver",
+      "detail": "Ton dossier n'a pas changé. Relis les choix, puis recommence."
+    },
+    "choix_depasses_auteur": {
+      "titre": "{auteur} vient de publier la version {version}",
+      "detail": "Ton dossier n'a pas changé. Relis les choix, puis recommence."
+    },
+    "envoi_croise": {
+      "titre": "Quelqu'un a publié en même temps que toi",
+      "detail": "Sa version a remplacé la tienne. Tes fichiers sont toujours dans ton dossier. Télécharge sa version, puis publie."
+    },
+    "envoi_croise_auteur": {
+      "titre": "{auteur} a publié en même temps que toi",
+      "detail": "Sa version a remplacé la tienne. Tes fichiers sont toujours dans ton dossier. Télécharge sa version, puis publie."
+    },
+    "envoi_recouvrant": {
+      "titre": "Quelqu'un a publié en même temps que toi",
+      "detail": "Ta version a remplacé la sienne. Préviens les autres personnes qui publient ce Content."
+    },
+    "envoi_recouvrant_auteur": {
+      "titre": "{auteur} a publié en même temps que toi",
+      "detail": "Ta version a remplacé la sienne. Demande à {auteur} de télécharger ta version, puis de publier à nouveau."
+    },
+    "pas_encore_visible": {
+      "titre": "Envoyé. Steam ne le montre pas encore.",
+      "detail": "Rien à refaire : l'outil relira la page de « {nom} » à la prochaine vérification."
+    },
+    "envoi_en_suspens": {
+      "titre": "Ton envoi précédent n'est pas encore visible",
+      "detail": "On ne sait pas encore s'il a réussi. Rien n'est reparti : réessaie dans quelques minutes."
+    },
+    "envoi_coupe": {
+      "titre": "La publication de « {nom} » a été coupée",
+      "detail": "L'outil s'est fermé avant la réponse de Steam. Ton dossier n'a pas changé."
+    },
+    "envoi_en_cours": {
+      "titre": "Un envoi est en cours",
+      "detail": "Attends la fin, puis réessaie."
+    },
+    "accord_depasse": {
+      "titre": "Les fichiers ont changé après l'accord",
+      "detail": "Rien n'a été fait. L'assistant doit redemander."
+    },
+    "deja_en_cours": {
+      "titre": "L'outil travaille déjà sur ce Content",
+      "detail": "Attends la fin, puis réessaie."
+    },
+    "suivi_en_retard": {
+      "titre": "« {nom} » est en ligne, mais ce PC n'a pas pu le noter",
+      "detail": "Le disque est peut-être plein, ou un antivirus bloque l'outil. Règle ce problème, puis vérifie : l'outil notera la version."
+    },
+    "suivi_abime": {
+      "titre": "Le suivi de ce Content est abîmé",
+      "detail": "Vérifie-le à nouveau. Tes fichiers n'ont pas changé."
+    },
+    "lien_invalide": {
+      "titre": "Ce lien ne mène pas à un Content",
+      "detail": "Colle l'adresse d'une page du Workshop de Garry's Mod."
+    },
+    "lien_deja_pris": {
+      "titre": "Ce Content a déjà un dossier",
+      "detail": "« {nom} » l'utilise. Un Content en ligne va avec un seul dossier."
+    },
+    "dossier_deja_pris": {
+      "titre": "Ce dossier a déjà un Content en ligne",
+      "detail": "« {nom} » va déjà avec un Content. Un dossier va avec un seul Content en ligne."
+    },
+    "lien_douteux": {
+      "titre": "Ce dossier va sans doute avec un autre Content",
+      "detail": "{communs, plural, one {Seulement # fichier sur {total, number} de « {titre} » existe dans « {nom} ». Rien n'a changé. Choisis un autre Content pour ce dossier.} other {Seulement # fichiers sur {total, number} de « {titre} » existent dans « {nom} ». Rien n'a changé. Choisis un autre Content pour ce dossier.}}"
+    },
+    "collection_introuvable": {
+      "titre": "Collection introuvable",
+      "detail": "Elle est privée ou supprimée, ou l'adresse est fausse. Vérifie-la sur le Workshop."
+    },
+    "pas_une_collection": {
+      "titre": "Ce lien mène à un Content, pas à une collection",
+      "detail": "Ouvre la page de la collection, puis copie son adresse."
+    },
+    "collection_vide": {
+      "titre": "Cette collection est vide",
+      "detail": "Ajoutes-y des Contents, ou colle une autre adresse."
+    },
+    "doublon_change": {
+      "titre": "Ce fichier n'est plus un doublon",
+      "detail": "L'un des deux fichiers a changé. Rien n'a été retiré. Cherche les doublons à nouveau."
+    },
+    "retrait_disparu": {
+      "titre": "« {nom} » a changé",
+      "detail": "{n, plural, one {Un fichier que tu as retiré n'y est plus, ou y est différent. Sans ta copie, le serveur ne l'aura plus.} other {# fichiers que tu as retirés n'y sont plus, ou y sont différents. Sans tes copies, le serveur ne les aura plus.}}"
+    },
+    "retrait_inconnu": {
+      "titre": "« {nom} » a changé, et n'est pas sur ce PC",
+      "detail": "{n, plural, one {On ne sait pas s'il a encore un fichier que tu as retiré. Cherche les doublons pour le savoir.} other {On ne sait pas s'il a encore # fichiers que tu as retirés. Cherche les doublons pour le savoir.}}"
+    },
+    "steam_ferme": {
+      "titre": "Steam est fermé",
+      "detail": "Ouvre Steam pour publier et télécharger."
+    },
+    "steam_ferme_envoi": {
+      "titre": "Steam est fermé",
+      "detail": "Steam s'est fermé pendant l'envoi de « {nom} ». Ouvre Steam : l'outil vérifiera."
+    },
+    "steam_hors_ligne": {
+      "titre": "Steam est hors ligne",
+      "detail": "Steam est ouvert, mais pas connecté. Connecte-toi dans Steam."
+    },
+    "steam_droits": {
+      "titre": "Steam ne répond pas à l'outil",
+      "detail": "Connecte-toi dans Steam. Si tu l'es déjà, ouvre Steam et l'outil avec les mêmes droits Windows."
+    },
+    "steam_jeu_absent": {
+      "titre": "Garry's Mod manque sur ce compte Steam",
+      "detail": "Connecte-toi avec un compte qui possède le jeu."
+    },
+    "steam_ancien": {
+      "titre": "Steam n'est pas à jour",
+      "detail": "Mets Steam à jour, puis relance-le."
+    },
+    "steam_compte": {
+      "titre": "Steam bloque ce compte",
+      "detail": "Ce compte ne peut pas publier sur le Workshop. La raison est dans Steam."
+    },
+    "steam_acces": {
+      "titre": "Steam refuse l'accès à « {nom} »",
+      "detail": "Ton compte n'a pas le droit de publier ce Content. Demande à son propriétaire de t'ajouter comme contributeur."
+    },
+    "steam_acces_lecture": {
+      "titre": "Steam refuse l'accès à « {nom} »",
+      "detail": "Ton compte n'a pas le droit de voir ce Content."
+    },
+    "steam_acces_fiche": {
+      "titre": "Steam refuse l'accès à « {nom} »",
+      "detail": "Ton compte n'a pas le droit de modifier cette fiche. Demande à son propriétaire."
+    },
+    "page_bannie": {
+      "titre": "Steam a banni la page de « {nom} »",
+      "detail": "Ce Content ne peut plus être téléchargé ni publié. La raison est sur sa page."
+    },
+    "steam_introuvable": {
+      "titre": "« {nom} » n'est plus sur le Workshop",
+      "detail": "Sa page a été supprimée, ou le lien est faux."
+    },
+    "steam_conditions": {
+      "titre": "Accepte les conditions du Workshop",
+      "detail": "« {nom} » est envoyé, mais Steam le cache. Ouvre sa page et accepte les conditions."
+    },
+    "steam_delai": {
+      "titre": "Steam n'a pas répondu à temps",
+      "detail": "Attends un peu, puis réessaie."
+    },
+    "steam_delai_envoi": {
+      "titre": "Steam n'a pas répondu à temps",
+      "detail": "{essais, plural, one {L'outil a essayé # fois. Attends quelques minutes, puis réessaie. Si cela continue, redémarre Steam.} other {L'outil a essayé # fois. Attends quelques minutes, puis réessaie. Si cela continue, redémarre Steam.}}"
+    },
+    "steam_delai_incertain": {
+      "titre": "Steam n'a pas répondu à temps",
+      "detail": "Steam n'a pas confirmé l'envoi de « {nom} ». Regarde sa page avant de recommencer."
+    },
+    "steam_indisponible": {
+      "titre": "Steam ne répond pas",
+      "detail": "Le Workshop est peut-être en panne. Attends quelques minutes, puis réessaie."
+    },
+    "steam_indisponible_incertain": {
+      "titre": "Steam ne répond pas",
+      "detail": "L'envoi de « {nom} » n'a pas été confirmé. Regarde sa page avant de recommencer."
+    },
+    "steam_coupe": {
+      "titre": "La liaison avec Steam s'est coupée",
+      "detail": "Réessaie : l'outil va la rouvrir."
+    },
+    "steam_pas_a_jour": {
+      "titre": "Steam n'a pas encore livré la dernière version de « {nom} »",
+      "detail": "Attends quelques minutes, puis réessaie."
+    },
+    "steam_limite": {
+      "titre": "Steam refuse l'envoi : limite atteinte",
+      "detail": "L'espace Steam Cloud de ton compte est sans doute plein. Libère de la place, puis réessaie."
+    },
+    "steam_verrou": {
+      "titre": "Steam traite déjà « {nom} »",
+      "detail": "Un autre envoi est en cours, peut-être depuis un autre PC. Attends une minute, puis réessaie."
+    },
+    "steam_frequence": {
+      "titre": "Trop de demandes à Steam",
+      "detail": "Steam te fait patienter. Attends quelques minutes, puis réessaie."
+    },
+    "steam_lecture": {
+      "titre": "Steam n'a pas pu lire le Content préparé",
+      "detail": "Un antivirus ou un autre programme a sans doute bloqué le fichier."
+    },
+    "steam_demande_ratee": {
+      "titre": "La demande n'est pas arrivée à Steam",
+      "detail": "Réessaie. Si cela continue, redémarre Steam."
+    },
+    "steam_refus": {
+      "titre": "Steam a refusé la demande",
+      "detail": "Steam a donné le code {numero}, sans autre raison."
+    },
+    "steam_refus_envoi": {
+      "titre": "Steam a refusé l'envoi",
+      "detail": "Steam a donné le code {numero}, sans autre raison."
+    },
+    "fiche_incertaine": {
+      "titre": "Steam n'a pas répondu à temps",
+      "detail": "La fiche a peut-être changé. Relis-la, puis réessaie si besoin."
+    },
+    "image_refusee": {
+      "titre": "Cette image ne convient pas",
+      "detail": "Choisis une image JPG, PNG ou GIF de 1 Mo au plus."
+    },
+    "image_refusee_steam": {
+      "titre": "Steam refuse cette image",
+      "detail": "Choisis une image JPG, PNG ou GIF plus légère."
+    },
+    "discord_refus": {
+      "titre": "Discord refuse l'adresse du webhook",
+      "detail": "Elle a été supprimée ou mal copiée. Change-la dans Réglages."
+    },
+    "discord_echec": {
+      "titre": "L'annonce Discord n'est pas partie",
+      "detail": "Ton Content est bien en ligne."
+    },
+    "discord_essai": {
+      "titre": "L'essai n'est pas arrivé",
+      "detail": "Discord ne répond pas. Vérifie ta connexion, puis réessaie."
+    },
+    "mode_lecture": {
+      "titre": "L'outil est en mode lecture",
+      "detail": "Rien n'est publié, rien n'est remplacé. Pour le faire, ferme l'outil et ouvre-le normalement."
+    },
+    "deja_ouvert": {
+      "titre": "L'outil est déjà ouvert",
+      "detail": "Regarde dans la barre des tâches."
+    },
+    "ancien_outil_ouvert": {
+      "titre": "{nom} est encore ouvert",
+      "detail": "{outil} le remplace. Ferme {nom}, puis rouvre {outil}."
+    },
+    "ancien_outil_envoie": {
+      "titre": "{nom} finit un envoi",
+      "detail": "Il continue même si sa fenêtre est fermée. Attends quelques minutes, puis rouvre {outil}."
+    },
+    "demenagement_rate": {
+      "titre": "{outil} n'a pas pu reprendre tes données",
+      "detail": "Rien n'est perdu : elles sont toujours dans {nom}. Ferme les autres programmes, puis rouvre {outil}."
+    },
+    "outil_ancien": {
+      "titre": "Ce Content a été suivi avec un outil plus récent",
+      "detail": "Installe la dernière version de l'outil, puis réessaie."
+    },
+    "outil_ancien_reglages": {
+      "titre": "Tes réglages viennent d'un outil plus récent",
+      "detail": "Installe la dernière version de l'outil, puis réessaie."
+    },
+    "maj_introuvable": {
+      "titre": "Impossible de chercher une nouvelle version",
+      "detail": "Vérifie ta connexion internet, puis réessaie."
+    },
+    "maj_coupee": {
+      "titre": "Le téléchargement de la mise à jour s'est arrêté",
+      "detail": "Rien n'a été installé. Vérifie ta connexion internet, puis réessaie."
+    },
+    "maj_refusee": {
+      "titre": "La mise à jour reçue n'est pas la bonne",
+      "detail": "Le fichier est abîmé, ou il ne vient pas de l'auteur de l'outil. Rien n'a été installé."
+    },
+    "maj_ancienne": {
+      "titre": "Cette mise à jour est une version plus ancienne",
+      "detail": "Le fichier reçu est la version {version}, présentée comme nouvelle. Rien n'a été installé."
+    },
+    "maj_travail": {
+      "titre": "L'outil travaille encore",
+      "detail": "La mise à jour ferme l'outil. Attends la fin de ce qui est en cours, puis réessaie."
+    },
+    "maj_demande": {
+      "titre": "Un assistant attend ta réponse",
+      "detail": "Réponds d'abord à sa demande, puis réessaie la mise à jour."
+    },
+    "maj_dossier_protege": {
+      "titre": "L'outil ne peut pas changer son propre dossier",
+      "detail": "Windows l'interdit à cet endroit. La page vient de s'ouvrir : télécharge la nouvelle version, et remplace les fichiers toi-même."
+    },
+    "maj_en_cours": {
+      "titre": "L'outil se met à jour",
+      "detail": "Il se ferme, puis revient tout seul. Rien d'autre ne peut commencer maintenant."
+    },
+    "maj_ratee": {
+      "titre": "La version {version} n'a pas été installée",
+      "detail": "Tu as toujours l'ancienne, avec tes réglages. Réessaie, ou télécharge l'installeur sur la page de l'outil."
+    }
+  },
+  "creation": {
+    "page_vide": "Ce Content n'est pas encore en ligne. Sa page existe déjà, vide : toi seul la vois. Le prochain essai l'utilisera.",
+    "page_aucune": "Ce Content n'est pas encore en ligne. Rien n'a été créé.",
+    "page_inconnue": "On ne sait pas encore si ce Content est en ligne. Le prochain essai regardera d'abord."
+  },
+  "envoi": {
+    "ancienne": "La nouvelle version n'est pas partie. L'ancienne est toujours en ligne.",
+    "inconnu": "On ne sait pas encore si la nouvelle version est partie. L'outil regardera sa page à la prochaine vérification."
+  },
+  "note": {
+    "ajoute": {
+      "un": "Ajoute {nom}.",
+      "texture": "{n, plural, one {Ajoute # texture dans {lieux}.} other {Ajoute # textures dans {lieux}.}}",
+      "image": "{n, plural, one {Ajoute # image dans {lieux}.} other {Ajoute # images dans {lieux}.}}",
+      "modele": "{n, plural, one {Ajoute # modèle dans {lieux}.} other {Ajoute # modèles dans {lieux}.}}",
+      "son": "{n, plural, one {Ajoute # son dans {lieux}.} other {Ajoute # sons dans {lieux}.}}",
+      "map": "{n, plural, one {Ajoute # map dans {lieux}.} other {Ajoute # maps dans {lieux}.}}",
+      "script": "{n, plural, one {Ajoute # script dans {lieux}.} other {Ajoute # scripts dans {lieux}.}}",
+      "autre": "{n, plural, one {Ajoute # fichier dans {lieux}.} other {Ajoute # fichiers dans {lieux}.}}"
+    },
+    "modifie": {
+      "un": "Modifie {nom}.",
+      "texture": "{n, plural, one {Modifie # texture dans {lieux}.} other {Modifie # textures dans {lieux}.}}",
+      "image": "{n, plural, one {Modifie # image dans {lieux}.} other {Modifie # images dans {lieux}.}}",
+      "modele": "{n, plural, one {Modifie # modèle dans {lieux}.} other {Modifie # modèles dans {lieux}.}}",
+      "son": "{n, plural, one {Modifie # son dans {lieux}.} other {Modifie # sons dans {lieux}.}}",
+      "map": "{n, plural, one {Modifie # map dans {lieux}.} other {Modifie # maps dans {lieux}.}}",
+      "script": "{n, plural, one {Modifie # script dans {lieux}.} other {Modifie # scripts dans {lieux}.}}",
+      "autre": "{n, plural, one {Modifie # fichier dans {lieux}.} other {Modifie # fichiers dans {lieux}.}}"
+    },
+    "retire": {
+      "un": "Retire {nom}.",
+      "texture": "{n, plural, one {Retire # texture de {lieux}.} other {Retire # textures de {lieux}.}}",
+      "image": "{n, plural, one {Retire # image de {lieux}.} other {Retire # images de {lieux}.}}",
+      "modele": "{n, plural, one {Retire # modèle de {lieux}.} other {Retire # modèles de {lieux}.}}",
+      "son": "{n, plural, one {Retire # son de {lieux}.} other {Retire # sons de {lieux}.}}",
+      "map": "{n, plural, one {Retire # map de {lieux}.} other {Retire # maps de {lieux}.}}",
+      "script": "{n, plural, one {Retire # script de {lieux}.} other {Retire # scripts de {lieux}.}}",
+      "autre": "{n, plural, one {Retire # fichier de {lieux}.} other {Retire # fichiers de {lieux}.}}"
+    }
+  },
+  "notification": {
+    "publies": "{n, plural, one {# Content est en ligne.} other {# Contents sont en ligne.}}",
+    "telecharges": "{n, plural, one {# Content est téléchargé.} other {# Contents sont téléchargés.}}",
+    "choix": "{n, plural, one {« {nom} » : choisis une version pour # fichier.} other {« {nom} » : choisis une version pour # fichiers.}}",
+    "plus_recent": "« {nom} » : une version plus récente est en ligne.",
+    "mise_a_jour_ratee": "« {nom} » : la nouvelle version n'est pas partie. {cause}.",
+    "creation_ratee": "« {nom} » n'est pas encore en ligne. {cause}.",
+    "envoi_incertain": "« {nom} » : on ne sait pas encore si l'envoi a réussi. {cause}.",
+    "echec": "« {nom} » : {cause}.",
+    "pas_telecharge": "« {nom} » n'est pas téléchargé. {cause}.",
+    "autres": "{n, plural, one {Et # autre.} other {Et # autres.}}"
+  },
+  "discord": {
+    "un": "Content en ligne : {nom}",
+    "plusieurs": "{n, plural, one {# Content en ligne} other {# Contents en ligne}}",
+    "ligne": "{n, plural, one {{nom} version {version}, # fichier} other {{nom} version {version}, # fichiers}}",
+    "pied": "{n, plural, one {Version {version}, # fichier.} other {Version {version}, # fichiers.}}",
+    "pied_auteur": "{n, plural, one {Version {version}, # fichier. Publié par {auteur}.} other {Version {version}, # fichiers. Publié par {auteur}.}}",
+    "auteur": "Publié par {auteur}.",
+    "essai": {
+      "titre": "Essai",
+      "texte": "Les annonces de Contents fonctionnent."
+    }
+  },
+  "fenetre": {
+    "titre_lecture": "{nom}, mode lecture",
+    "ouvert_en_lecture": {
+      "titre": "L'outil est ouvert en mode lecture",
+      "detail": "Rien ne peut être publié ni remplacé. Ferme cette fenêtre, puis rouvre l'outil."
+    },
+    "ouvert_sans_lecture": {
+      "titre": "L'outil est déjà ouvert, sans le mode lecture",
+      "detail": "Il peut publier et remplacer des fichiers. Ferme-le, puis rouvre le mode lecture."
+    },
+    "reprise": "{nom} reprend tes données. Sa fenêtre s'ouvrira juste après."
+  },
+  "assistant": {
+    "attend": "« {nom} » : un assistant attend ta réponse."
+  },
+  "octets": {
+    "o": "{n} o",
+    "ko": "{n} Ko",
+    "mo": "{n} Mo",
+    "go": "{n} Go"
+  }
+}

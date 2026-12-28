@@ -1,0 +1,6 @@
+target/
+node_modules/
+ui/dist/
+/sortie/
+/src-tauri/steam/
+docs/captures/

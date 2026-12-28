@@ -1,0 +1,58 @@
+.bloc {
+  border-radius: 11px;
+  background: var(--milieu);
+}
+
+.agir {
+  display: grid;
+  flex: none;
+  gap: 12px;
+  max-height: 72%;
+  padding: 14px 20px 20px;
+  overflow-y: auto;
+  box-shadow: 0 -16px 20px var(--milieu);
+}
+
+.agir > :is(p, div:not(.rang)) {
+  padding-inline: 4px;
+}
+
+.bande {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  margin: 0 10px 8px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 11px;
+  background: var(--haut);
+}
+
+.bande > .bouton {
+  background: var(--fort);
+}
+
+.bande > .bouton:hover {
+  background: #464951;
+}
+
+.bande > .texte {
+  flex: 1;
+}
+
+.infobulle {
+  position: fixed;
+  z-index: 50;
+  max-width: 420px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--fort);
+  box-shadow: 0 6px 20px #0008;
+  color: var(--texte);
+  font-size: 12.5px;
+  line-height: 17px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  pointer-events: none;
+}

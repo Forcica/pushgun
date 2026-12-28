@@ -1,0 +1,47 @@
+[package]
+name = "moteur"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+coeur = { path = "../coeur" }
+steam = { path = "../steam" }
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+base64 = "0.23"
+rayon = "1.10"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tempfile = "3"
+crc32fast = "1"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[[test]]
+name = "scenarios"
+path = "tests/scenarios/main.rs"
+harness = false
+
+[[test]]
+name = "attaques"
+path = "tests/attaques/main.rs"
+harness = false
+
+[[test]]
+name = "hasard"
+path = "tests/hasard/main.rs"
+harness = false
+
+[[test]]
+name = "doublons"
+path = "tests/doublons/main.rs"
+harness = false

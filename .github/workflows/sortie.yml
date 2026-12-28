@@ -1,0 +1,88 @@
+name: Sortie
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sortie-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST: 1.100.1
+
+jobs:
+  versions:
+    if: github.repository == 'Forcica/pushgun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: node src-tauri/sortie/versions.mjs "$GITHUB_REF_NAME"
+
+  construire:
+    needs: versions
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Construire
+        shell: bash
+        run: bash src-tauri/sortie/construire.sh
+      - name: Installeur
+        shell: pwsh
+        run: ./src-tauri/sortie/essayer-l-installeur.ps1 sortie
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: version
+          path: sortie
+          if-no-files-found: error
+          retention-days: 3
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: sortie
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: version
+          path: sortie
+      - run: npm ci --prefix src-tauri/sortie --ignore-scripts
+      - name: Signer
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: node src-tauri/sortie/signer.mjs sortie
+      - name: Brouillon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node src-tauri/sortie/preparer.mjs sortie > a-joindre.txt
+          cat a-joindre.txt
+          mapfile -t fichiers < <(sed 's#^#sortie/#' a-joindre.txt)
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file sortie/notes.md "${fichiers[@]}"

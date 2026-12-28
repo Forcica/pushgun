@@ -1,0 +1,105 @@
+name: Verifier
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST: 1.100.1
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin
+            target
+          key: linux-${{ env.RUST }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: linux-${{ env.RUST }}-
+      - name: Outils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+          rustup toolchain install "$RUST" --profile minimal --component clippy --component rustfmt
+          rustup default "$RUST"
+          command -v cargo-deny || cargo install cargo-deny@0.22.3 --locked
+      - name: Versions
+        run: node src-tauri/sortie/versions.mjs
+      - name: Interface
+        working-directory: ui
+        run: |
+          npm ci
+          npm run verifier
+          npm test
+          npm run build
+      - name: Licences
+        run: cargo deny check licenses bans sources
+      - name: Forme
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Essais
+        run: |
+          steam=$(find ~/.cargo/registry/src -path '*steamworks-sys-*/redistributable_bin/linux64' | head -n 1)
+          LD_LIBRARY_PATH="$steam" cargo test --locked --workspace --no-fail-fast
+
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-${{ env.RUST }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: windows-${{ env.RUST }}-
+      - name: Construire
+        shell: bash
+        run: bash src-tauri/sortie/construire.sh
+      - name: Essais du programme
+        shell: bash
+        run: |
+          PATH="$PWD/src-tauri/steam:$PATH" cargo test --locked -p application --bin application
+          PATH="$PWD/src-tauri/steam:$PATH" cargo test --locked -p moteur --lib
+      - name: Installeur
+        shell: pwsh
+        run: ./src-tauri/sortie/essayer-l-installeur.ps1 sortie
+      - name: Fichier de la cle
+        shell: cmd
+        env:
+          ESSAI_DE_LA_CLE: ${{ runner.temp }}\cle
+        run: src-tauri\sortie\creer-la-cle.cmd
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: essai-${{ github.sha }}
+          path: sortie
+          if-no-files-found: error
+          retention-days: 7

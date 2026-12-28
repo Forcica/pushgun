@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--texte);
+  font: 14px/1.4 var(--systeme);
+  overflow-wrap: break-word;
+  user-select: none;
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: default;
+}
+
+img,
+svg {
+  display: block;
+  flex: none;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--doux);
+  opacity: 1;
+}
+
+::selection {
+  background: #f0f0f1;
+  color: var(--encre);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4d55 transparent;
+}
+
+/* ─── Textes ─────────────────────────────────────────────────────────────────────────────────── */
+
+.doux {
+  color: var(--doux);
+}
+
+.petit {
+  font-size: 12.5px;
+}
+
+.titre {
+  font-family: 'Titres', var(--systeme);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.titre.autre {
+  font-family: var(--systeme);
+  letter-spacing: 0;
+}
+
+.coupe {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deux-lignes {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.lien {
+  display: inline;
+  border-radius: 3px;
+  color: var(--texte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.copiable {
+  user-select: text;
+  cursor: text;
+}
+
+.lu-seulement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

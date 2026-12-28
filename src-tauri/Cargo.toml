@@ -1,0 +1,46 @@
+[package]
+name = "application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+crc32fast = "1.4"
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+coeur = { path = "../crates/coeur" }
+mcp = { path = "../crates/mcp" }
+moteur = { path = "../crates/moteur" }
+steam = { path = "../crates/steam" }
+crc32fast = "1.4"
+dirs = "7"
+parking_lot = { workspace = true, features = ["arc_lock"] }
+percent-encoding = "2"
+semver = "1"
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", default-features = false, features = ["common-controls-v6", "compression", "dbus", "protocol-asset", "wry", "x11"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-updater = { version = "2.14", default-features = false, features = ["native-tls", "system-proxy"] }
+url = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-single-instance = "2"
+tauri-winrt-notification = "0.7"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Storage_FileSystem", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+rmcp = { version = "3.17", default-features = false, features = ["client", "transport-child-process"] }
+minisign = "0.9"
+base64 = "0.23"
+tauri = { version = "2", features = ["test"] }
+tempfile = "3"
+tokio = { version = "1", default-features = false, features = ["process", "rt", "time"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+essai = []

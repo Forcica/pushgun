@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "steam/steam_api64.dll": "steam_api64.dll",
+      "../LICENSE": "LICENSE.txt",
+      "../NOTICE.md": "NOTICE.md",
+      "../THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "French"],
+        "customLanguageFiles": {
+          "English": "../langues/en/installeur-en.nsh",
+          "French": "../langues/fr/installeur-fr.nsh"
+        },
+        "installerHooks": "installeur/crochets.nsh",
+        "sidebarImage": "installeur/cote.bmp",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

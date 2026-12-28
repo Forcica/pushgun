@@ -1,0 +1,20 @@
+[package]
+name = "coeur"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+crc32fast = "1.4"
+rayon = "1.10"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+fs4 = { version = "1", default-features = false, features = ["sync"] }
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm", "adpcm"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[[test]]
+name = "garde"
+harness = false

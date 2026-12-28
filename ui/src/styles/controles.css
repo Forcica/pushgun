@@ -1,0 +1,136 @@
+/* ─── Boutons à icône ────────────────────────────────────────────────────────────────────────── */
+
+.icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--champ);
+  color: var(--texte);
+}
+
+.icone:hover:not(:disabled),
+.icone[aria-expanded='true'] {
+  background: var(--choisi);
+}
+
+.icone:disabled {
+  opacity: 0.45;
+}
+
+.icone.nue {
+  width: 32px;
+  height: 32px;
+  background: none;
+  color: var(--doux);
+}
+
+.icone.nue:hover:not(:disabled) {
+  background: var(--survol);
+  color: var(--texte);
+}
+
+/* ─── Champs ─────────────────────────────────────────────────────────────────────────────────── */
+
+.champ {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background-color: var(--haut);
+  user-select: text;
+}
+
+.champ:not(:disabled):hover {
+  background-color: var(--choisi);
+}
+
+.champ:focus-visible {
+  outline-offset: -2px;
+}
+
+.champ:disabled {
+  opacity: 0.5;
+}
+
+textarea.champ {
+  display: block;
+  padding: 11px 14px;
+  resize: none;
+}
+
+select.champ {
+  padding-inline-end: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9abb1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 11px center;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+select.champ option {
+  background: var(--haut);
+}
+
+.etiquette {
+  display: grid;
+  gap: 6px;
+}
+
+/* ─── Cases ──────────────────────────────────────────────────────────────────────────────────── */
+
+[type='checkbox'],
+[type='radio'] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--bord);
+  border-radius: 5px;
+  appearance: none;
+}
+
+[type='radio'] {
+  border-radius: 50%;
+}
+
+[type='checkbox']:is(:checked, :indeterminate),
+[type='radio']:checked {
+  border-color: var(--texte);
+  background: var(--texte);
+}
+
+[type='checkbox']:checked::before {
+  width: 10px;
+  height: 6px;
+  border: solid var(--encre);
+  border-width: 0 0 2.2px 2.2px;
+  transform: translateY(-1.5px) rotate(-45deg);
+  content: '';
+}
+
+[type='checkbox']:indeterminate::before {
+  width: 9px;
+  height: 2.2px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--encre);
+  transform: none;
+  content: '';
+}
+
+[type='radio']:checked::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--encre);
+  content: '';
+}
+
+:is([type='checkbox'], [type='radio']):disabled {
+  opacity: 0.45;
+}

@@ -1,0 +1,93 @@
+.fleche-qui-passe {
+  width: 0.62em;
+  height: 1em;
+  background: currentColor;
+  clip-path: var(--fleche);
+  animation: passer 1.1s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+
+@keyframes passer {
+  from {
+    opacity: 0;
+    transform: translateX(-70%);
+  }
+  45%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(70%);
+  }
+}
+
+@keyframes respirer {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes paraitre {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes effacer {
+  to {
+    color: transparent;
+  }
+}
+
+[aria-busy] {
+  position: relative;
+  animation: effacer 1ms 0.15s forwards;
+}
+
+[aria-busy]::after {
+  position: absolute;
+  inset: 0;
+  width: 10px;
+  height: 16px;
+  margin: auto;
+  background: var(--attente, var(--texte));
+  clip-path: var(--fleche);
+  animation:
+    passer 1.1s cubic-bezier(0.4, 0, 0.3, 1) infinite,
+    paraitre 1ms 0.15s backwards;
+  content: '';
+}
+
+.ouverture {
+  position: relative;
+  top: 50%;
+  margin: auto;
+  font-size: 26px;
+  animation: paraitre 1ms 0.15s backwards;
+}
+
+.ouverture::after {
+  display: block;
+  width: 0.62em;
+  height: 1em;
+  margin: auto;
+  background: var(--texte);
+  clip-path: var(--fleche);
+  animation: passer 1.1s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+  content: '';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  .fleche-qui-passe,
+  .ouverture::after {
+    animation: respirer 1.6s ease-in-out infinite;
+  }
+  [aria-busy]::after {
+    animation:
+      respirer 1.6s ease-in-out infinite,
+      paraitre 1ms 0.15s backwards;
+  }
+}

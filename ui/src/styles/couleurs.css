@@ -1,0 +1,33 @@
+@font-face {
+  font-family: 'Titres';
+  font-weight: 200 900;
+  font-stretch: 100% 125%;
+  src: url('../marque/titres.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --fond: #141518;
+  --milieu: #1b1c20;
+  --toile: #0c0d0f;
+  --champ: #1f2125;
+  --haut: #26282d;
+  --choisi: #2a2c32;
+  --fort: #383b42;
+  --survol: rgb(255 255 255 / 5%);
+  --bord: #7a7c84;
+  --texte: #f0f0f1;
+  --clair: #a9abb1;
+  --doux: #9a9ca3;
+  --plein: #f4f4f5;
+  --encre: #0f1013;
+  --vert: #58c386;
+  --jaune: #e6b04a;
+  --rouge: #ee7b71;
+  --focus: #fff;
+  --fleche: polygon(0 0, 33% 0, 100% 50%, 33% 100%, 0 100%, 66% 50%);
+  --systeme:
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Yu Gothic UI', 'Malgun Gothic',
+    system-ui, sans-serif;
+  --code: Consolas, 'Cascadia Mono', ui-monospace, monospace;
+}

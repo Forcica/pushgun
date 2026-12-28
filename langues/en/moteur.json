@@ -1,0 +1,550 @@
+{
+  "erreur": {
+    "annule": {
+      "titre": "Stopped",
+      "detail": "Your folder has not changed."
+    },
+    "inattendu": {
+      "titre": "Something went wrong",
+      "detail": "Try again. If it keeps happening, copy the technical message into a bug report."
+    },
+    "dossier_absent": {
+      "titre": "Folder not found",
+      "detail": "“{nom}” is no longer where it was. Put it back, or show where it is."
+    },
+    "racine_absente": {
+      "titre": "The folder with your content packs is missing",
+      "detail": "{dossier} cannot be reached. Connect the drive, or choose another folder."
+    },
+    "aucun_dossier": {
+      "titre": "You have not chosen a folder yet",
+      "detail": "Choose the folder that holds your content packs."
+    },
+    "pas_de_content": {
+      "titre": "There is no content pack in this folder",
+      "detail": "A content pack has a materials, models, sound, maps, particles or resource folder. Choose the content pack, or the folder that holds your content packs."
+    },
+    "dossier_occupe": {
+      "titre": "This folder is not empty",
+      "detail": "Choose an empty folder, or another name."
+    },
+    "dossier_vide": {
+      "titre": "Your folder is empty",
+      "detail": "There is nothing to publish. Download the online version to fill it."
+    },
+    "dossier_change": {
+      "titre": "Files are still changing",
+      "detail": "A program is writing to this folder. Wait until it is done, then try again."
+    },
+    "fichier_ouvert": {
+      "titre": "Another program is using this file",
+      "detail": "Close GMod, Blender or the program that opened it, then try again. Your folder has not changed."
+    },
+    "fichier_protege": {
+      "titre": "Windows denies access to this file",
+      "detail": "The file is protected or read-only. Change its permissions, then try again."
+    },
+    "place_prise_dossier": {
+      "titre": "A folder has the name of a file",
+      "detail": "Rename or move this folder, then download again. Nothing has changed in your folder."
+    },
+    "place_prise_fichier": {
+      "titre": "A file has the name of a folder",
+      "detail": "Rename or move this file, then download again. Nothing has changed in your folder."
+    },
+    "disque_plein": {
+      "titre": "There is no space left on {disque}",
+      "detail": "Free some space, then try again. Your folder has not changed."
+    },
+    "disque_plein_manque": {
+      "titre": "{disque} needs {manque} more free space",
+      "detail": "Free some space, then try again. Your folder has not changed."
+    },
+    "disque_plein_steam": {
+      "titre": "Steam has no disk space left",
+      "detail": "Free some space, then try again. Your folder has not changed."
+    },
+    "trop_gros": {
+      "titre": "“{nom}” is over {limite}",
+      "detail": "It takes up {taille}. Remove at least {surplus}."
+    },
+    "nom_trop_long": {
+      "titre": "This file name is too long",
+      "detail": "Shorten the name of the file or of its folders, then try again."
+    },
+    "nom_interdit": {
+      "titre": "This file name cannot be published",
+      "detail": "It contains a character that Windows does not allow. Change it, then try again."
+    },
+    "nom_fin_interdite": {
+      "titre": "This file name cannot be published",
+      "detail": "A name cannot end with a dot or a space. Change it, then try again."
+    },
+    "nom_reserve": {
+      "titre": "This file name cannot be published",
+      "detail": "Windows reserves this name. Change it, then try again."
+    },
+    "collision_casse": {
+      "titre": "Two files have the same name",
+      "detail": "“{a}” and “{b}” are the same file for GMod. Rename or remove one of them."
+    },
+    "lien": {
+      "titre": "Your folder contains a link to another place",
+      "detail": "Replace it with the real files, or remove it."
+    },
+    "addon_json_illisible": {
+      "titre": "The addon.json file in this folder is damaged",
+      "detail": "It holds the list of files you do not want to publish. Fix it, or remove that list."
+    },
+    "fichier_exclu": {
+      "titre": "You chose not to publish this file",
+      "detail": "It is in the “ignore” list of the addon.json file. Remove it from that list to take the online version."
+    },
+    "apercu_impossible": {
+      "titre": "No preview",
+      "detail": "The file may be damaged."
+    },
+    "telechargement_abime": {
+      "titre": "The downloaded version is damaged",
+      "detail": "A file arrived incomplete. Your folder has not changed."
+    },
+    "chemin_dangereux": {
+      "titre": "The online version contains a dangerous file name",
+      "detail": "Nothing was written to your folder. Tell the person who publishes this content pack."
+    },
+    "versions_sans_arret": {
+      "titre": "New versions keep arriving",
+      "detail": "Wait a few minutes, then try again."
+    },
+    "reprise_necessaire": {
+      "titre": "A download was interrupted",
+      "detail": "Close the tool and open it again: it will finish the download."
+    },
+    "reprise_impossible": {
+      "titre": "An interrupted download cannot be finished",
+      "detail": "Check this content pack, then download it again."
+    },
+    "reprise_en_attente": {
+      "titre": "A download was cut off",
+      "detail": "In read-only mode, the tool leaves it as it is. Open the tool normally: it will finish the download."
+    },
+    "retour_incomplet": {
+      "titre": "The download stopped halfway",
+      "detail": "Close the tool and open it again: it will put your folder back in order. Your old files are in the backups."
+    },
+    "retour_incomplet_ouvert": {
+      "titre": "The download stopped halfway",
+      "detail": "Another program is using a file. Close that program, then open the tool again: it will put your folder back in order. Your old files are in the backups."
+    },
+    "retour_incomplet_protege": {
+      "titre": "The download stopped halfway",
+      "detail": "Windows denies access to a file. Change its permissions, then open the tool again: it will put your folder back in order. Your old files are in the backups."
+    },
+    "retour_incomplet_plein": {
+      "titre": "The download stopped halfway",
+      "detail": "There is no space left on the disk. Free some space, then open the tool again: it will put your folder back in order. Your old files are in the backups."
+    },
+    "rien_a_publier": {
+      "titre": "Nothing to publish",
+      "detail": "Your folder and the Workshop are identical."
+    },
+    "jamais_compare": {
+      "titre": "This content pack has not been checked yet",
+      "detail": "The tool must read the online version first."
+    },
+    "conflit": {
+      "titre": "{n, plural, one {# choice to make} other {# choices to make}}",
+      "detail": "Choose which version to keep. Nothing has changed in your folder."
+    },
+    "plus_recent": {
+      "titre": "A newer version is online",
+      "detail": "Nothing was sent. Download that version first."
+    },
+    "plus_recent_version": {
+      "titre": "Version {version} was published before yours",
+      "detail": "Nothing was sent. Download that version first."
+    },
+    "plus_recent_auteur": {
+      "titre": "{auteur} published version {version} before you",
+      "detail": "Nothing was sent. Download that version first."
+    },
+    "choix_depasses": {
+      "titre": "A new version has just arrived",
+      "detail": "Your folder has not changed. Review the choices, then start again."
+    },
+    "choix_depasses_auteur": {
+      "titre": "{auteur} has just published version {version}",
+      "detail": "Your folder has not changed. Review the choices, then start again."
+    },
+    "envoi_croise": {
+      "titre": "Someone published at the same time as you",
+      "detail": "Their version replaced yours. Your files are still in your folder. Download their version, then publish."
+    },
+    "envoi_croise_auteur": {
+      "titre": "{auteur} published at the same time as you",
+      "detail": "Their version replaced yours. Your files are still in your folder. Download their version, then publish."
+    },
+    "envoi_recouvrant": {
+      "titre": "Someone published at the same time as you",
+      "detail": "Your version replaced theirs. Tell the other people who publish this content pack."
+    },
+    "envoi_recouvrant_auteur": {
+      "titre": "{auteur} published at the same time as you",
+      "detail": "Your version replaced theirs. Ask {auteur} to download your version, then publish again."
+    },
+    "pas_encore_visible": {
+      "titre": "Sent. Steam does not show it yet.",
+      "detail": "Nothing to redo: the tool will read the page of “{nom}” again at the next check."
+    },
+    "envoi_en_suspens": {
+      "titre": "Your previous upload is not visible yet",
+      "detail": "It is not known yet whether it worked. Nothing was sent again: try again in a few minutes."
+    },
+    "envoi_coupe": {
+      "titre": "Publishing “{nom}” was cut off",
+      "detail": "The tool closed before Steam answered. Your folder has not changed."
+    },
+    "envoi_en_cours": {
+      "titre": "An upload is in progress",
+      "detail": "Wait until it is done, then try again."
+    },
+    "accord_depasse": {
+      "titre": "The files changed after the approval",
+      "detail": "Nothing was done. The assistant has to ask again."
+    },
+    "deja_en_cours": {
+      "titre": "The tool is already working on this content pack",
+      "detail": "Wait until it is done, then try again."
+    },
+    "suivi_en_retard": {
+      "titre": "“{nom}” is online, but this PC could not record it",
+      "detail": "The disk may be full, or an antivirus is blocking the tool. Fix this problem, then check: the tool will record the version."
+    },
+    "suivi_abime": {
+      "titre": "The record of this content pack is damaged",
+      "detail": "Check it again. Your files have not changed."
+    },
+    "lien_invalide": {
+      "titre": "This link does not lead to a content pack",
+      "detail": "Paste the address of a Garry's Mod Workshop page."
+    },
+    "lien_deja_pris": {
+      "titre": "This content pack already has a folder",
+      "detail": "“{nom}” uses it. An online content pack goes with a single folder."
+    },
+    "dossier_deja_pris": {
+      "titre": "This folder already has an online content pack",
+      "detail": "“{nom}” already goes with a content pack. A folder goes with a single online content pack."
+    },
+    "lien_douteux": {
+      "titre": "This folder probably goes with another content pack",
+      "detail": "{communs, plural, one {Only # of the {total, number} files of “{titre}” is in “{nom}”. Nothing has changed. Choose another content pack for this folder.} other {Only # of the {total, number} files of “{titre}” are in “{nom}”. Nothing has changed. Choose another content pack for this folder.}}"
+    },
+    "collection_introuvable": {
+      "titre": "Collection not found",
+      "detail": "It is private or deleted, or the address is wrong. Check it on the Workshop."
+    },
+    "pas_une_collection": {
+      "titre": "This link leads to a content pack, not to a collection",
+      "detail": "Open the page of the collection, then copy its address."
+    },
+    "collection_vide": {
+      "titre": "This collection is empty",
+      "detail": "Add content packs to it, or paste another address."
+    },
+    "doublon_change": {
+      "titre": "This file is no longer a duplicate",
+      "detail": "One of the two files has changed. Nothing was removed. Search for duplicates again."
+    },
+    "retrait_disparu": {
+      "titre": "“{nom}” has changed",
+      "detail": "{n, plural, one {A file you removed is no longer in it, or is different there. Without your copy, the server will not have it.} other {# files you removed are no longer in it, or are different there. Without your copies, the server will not have them.}}"
+    },
+    "retrait_inconnu": {
+      "titre": "“{nom}” has changed, and is not on this PC",
+      "detail": "{n, plural, one {We cannot tell if it still has a file you removed. Search for duplicates to find out.} other {We cannot tell if it still has # files you removed. Search for duplicates to find out.}}"
+    },
+    "steam_ferme": {
+      "titre": "Steam is closed",
+      "detail": "Open Steam to publish and download."
+    },
+    "steam_ferme_envoi": {
+      "titre": "Steam is closed",
+      "detail": "Steam closed while “{nom}” was being sent. Open Steam: the tool will check."
+    },
+    "steam_hors_ligne": {
+      "titre": "Steam is offline",
+      "detail": "Steam is open, but not signed in. Sign in to Steam."
+    },
+    "steam_droits": {
+      "titre": "Steam does not answer the tool",
+      "detail": "Sign in to Steam. If you already are, open Steam and the tool with the same Windows permissions."
+    },
+    "steam_jeu_absent": {
+      "titre": "This Steam account does not own Garry's Mod",
+      "detail": "Sign in with an account that owns the game."
+    },
+    "steam_ancien": {
+      "titre": "Steam is out of date",
+      "detail": "Update Steam, then restart it."
+    },
+    "steam_compte": {
+      "titre": "Steam blocks this account",
+      "detail": "This account cannot publish on the Workshop. The reason is in Steam."
+    },
+    "steam_acces": {
+      "titre": "Steam denies access to “{nom}”",
+      "detail": "Your account is not allowed to publish this content pack. Ask its owner to add you as a contributor."
+    },
+    "steam_acces_lecture": {
+      "titre": "Steam denies access to “{nom}”",
+      "detail": "Your account is not allowed to see this content pack."
+    },
+    "steam_acces_fiche": {
+      "titre": "Steam denies access to “{nom}”",
+      "detail": "Your account is not allowed to change these details. Ask the owner."
+    },
+    "page_bannie": {
+      "titre": "Steam banned the page of “{nom}”",
+      "detail": "This content pack can no longer be downloaded or published. The reason is on its page."
+    },
+    "steam_introuvable": {
+      "titre": "“{nom}” is no longer on the Workshop",
+      "detail": "Its page was deleted, or the link is wrong."
+    },
+    "steam_conditions": {
+      "titre": "Accept the Workshop terms",
+      "detail": "“{nom}” was sent, but Steam hides it. Open its page and accept the terms."
+    },
+    "steam_delai": {
+      "titre": "Steam did not answer in time",
+      "detail": "Wait a moment, then try again."
+    },
+    "steam_delai_envoi": {
+      "titre": "Steam did not answer in time",
+      "detail": "{essais, plural, one {The tool tried # time. Wait a few minutes, then try again. If it keeps happening, restart Steam.} other {The tool tried # times. Wait a few minutes, then try again. If it keeps happening, restart Steam.}}"
+    },
+    "steam_delai_incertain": {
+      "titre": "Steam did not answer in time",
+      "detail": "Steam did not confirm the upload of “{nom}”. Look at its page before you start again."
+    },
+    "steam_indisponible": {
+      "titre": "Steam is not answering",
+      "detail": "The Workshop may be down. Wait a few minutes, then try again."
+    },
+    "steam_indisponible_incertain": {
+      "titre": "Steam is not answering",
+      "detail": "The upload of “{nom}” was not confirmed. Look at its page before you start again."
+    },
+    "steam_coupe": {
+      "titre": "The connection to Steam was cut off",
+      "detail": "Try again: the tool will open it again."
+    },
+    "steam_pas_a_jour": {
+      "titre": "Steam has not delivered the latest version of “{nom}” yet",
+      "detail": "Wait a few minutes, then try again."
+    },
+    "steam_limite": {
+      "titre": "Steam refuses the upload: limit reached",
+      "detail": "The Steam Cloud space of your account is probably full. Free some space, then try again."
+    },
+    "steam_verrou": {
+      "titre": "Steam is already processing “{nom}”",
+      "detail": "Another upload is in progress, maybe from another PC. Wait a minute, then try again."
+    },
+    "steam_frequence": {
+      "titre": "Too many requests to Steam",
+      "detail": "Steam is making you wait. Wait a few minutes, then try again."
+    },
+    "steam_lecture": {
+      "titre": "Steam could not read the prepared content pack",
+      "detail": "An antivirus or another program probably blocked the file."
+    },
+    "steam_demande_ratee": {
+      "titre": "The request did not reach Steam",
+      "detail": "Try again. If it keeps happening, restart Steam."
+    },
+    "steam_refus": {
+      "titre": "Steam refused the request",
+      "detail": "Steam gave the code {numero}, with no other reason."
+    },
+    "steam_refus_envoi": {
+      "titre": "Steam refused the upload",
+      "detail": "Steam gave the code {numero}, with no other reason."
+    },
+    "fiche_incertaine": {
+      "titre": "Steam did not answer in time",
+      "detail": "The details may have changed. Read them again, then try again if needed."
+    },
+    "image_refusee": {
+      "titre": "This image cannot be used",
+      "detail": "Choose a JPG, PNG or GIF image of 1 MB at most."
+    },
+    "image_refusee_steam": {
+      "titre": "Steam refuses this image",
+      "detail": "Choose a smaller JPG, PNG or GIF image."
+    },
+    "discord_refus": {
+      "titre": "Discord refuses the webhook address",
+      "detail": "It was deleted or not copied correctly. Change it in Settings."
+    },
+    "discord_echec": {
+      "titre": "The Discord announcement was not sent",
+      "detail": "Your content pack is online."
+    },
+    "discord_essai": {
+      "titre": "The test did not arrive",
+      "detail": "Discord is not answering. Check your connection, then try again."
+    },
+    "mode_lecture": {
+      "titre": "The tool is in read-only mode",
+      "detail": "Nothing is published, nothing is replaced. To do so, close the tool and open it normally."
+    },
+    "deja_ouvert": {
+      "titre": "The tool is already open",
+      "detail": "Look in the taskbar."
+    },
+    "ancien_outil_ouvert": {
+      "titre": "{nom} is still open",
+      "detail": "{outil} replaces it. Close {nom}, then open {outil} again."
+    },
+    "ancien_outil_envoie": {
+      "titre": "{nom} is finishing an upload",
+      "detail": "It continues even if its window is closed. Wait a few minutes, then open {outil} again."
+    },
+    "demenagement_rate": {
+      "titre": "{outil} could not take over your data",
+      "detail": "Nothing is lost: it is still in {nom}. Close other programs, then open {outil} again."
+    },
+    "outil_ancien": {
+      "titre": "This content pack was recorded by a newer version of the tool",
+      "detail": "Install the latest version of the tool, then try again."
+    },
+    "outil_ancien_reglages": {
+      "titre": "Your settings come from a newer version of the tool",
+      "detail": "Install the latest version of the tool, then try again."
+    },
+    "maj_introuvable": {
+      "titre": "Could not look for a new version",
+      "detail": "Check your internet connection, then try again."
+    },
+    "maj_coupee": {
+      "titre": "The update stopped downloading",
+      "detail": "Nothing was installed. Check your internet connection, then try again."
+    },
+    "maj_refusee": {
+      "titre": "The update received is not the right one",
+      "detail": "The file is damaged, or it does not come from the tool's author. Nothing was installed."
+    },
+    "maj_ancienne": {
+      "titre": "This update is an older version",
+      "detail": "The file received is version {version}, presented as new. Nothing was installed."
+    },
+    "maj_travail": {
+      "titre": "The tool is still working",
+      "detail": "Updating closes the tool. Wait for what is running to finish, then try again."
+    },
+    "maj_demande": {
+      "titre": "An assistant is waiting for your answer",
+      "detail": "Answer its request first, then try the update again."
+    },
+    "maj_dossier_protege": {
+      "titre": "The tool cannot change its own folder",
+      "detail": "Windows does not allow it there. The page just opened: download the new version, and replace the files yourself."
+    },
+    "maj_en_cours": {
+      "titre": "The tool is updating",
+      "detail": "It closes, then comes back by itself. Nothing else can start now."
+    },
+    "maj_ratee": {
+      "titre": "Version {version} was not installed",
+      "detail": "You still have the previous one, with your settings. Try again, or download the installer from the tool's page."
+    }
+  },
+  "creation": {
+    "page_vide": "This content pack is not online yet. Its page already exists, empty: only you can see it. The next try will use it.",
+    "page_aucune": "This content pack is not online yet. Nothing was created.",
+    "page_inconnue": "It is not known yet whether this content pack is online. The next try will look first."
+  },
+  "envoi": {
+    "ancienne": "The new version was not sent. The old one is still online.",
+    "inconnu": "It is not known yet whether the new version was sent. The tool will look at its page at the next check."
+  },
+  "note": {
+    "ajoute": {
+      "un": "Add {nom}.",
+      "texture": "{n, plural, one {Add # texture in {lieux}.} other {Add # textures in {lieux}.}}",
+      "image": "{n, plural, one {Add # image in {lieux}.} other {Add # images in {lieux}.}}",
+      "modele": "{n, plural, one {Add # model in {lieux}.} other {Add # models in {lieux}.}}",
+      "son": "{n, plural, one {Add # sound in {lieux}.} other {Add # sounds in {lieux}.}}",
+      "map": "{n, plural, one {Add # map in {lieux}.} other {Add # maps in {lieux}.}}",
+      "script": "{n, plural, one {Add # script in {lieux}.} other {Add # scripts in {lieux}.}}",
+      "autre": "{n, plural, one {Add # file in {lieux}.} other {Add # files in {lieux}.}}"
+    },
+    "modifie": {
+      "un": "Update {nom}.",
+      "texture": "{n, plural, one {Update # texture in {lieux}.} other {Update # textures in {lieux}.}}",
+      "image": "{n, plural, one {Update # image in {lieux}.} other {Update # images in {lieux}.}}",
+      "modele": "{n, plural, one {Update # model in {lieux}.} other {Update # models in {lieux}.}}",
+      "son": "{n, plural, one {Update # sound in {lieux}.} other {Update # sounds in {lieux}.}}",
+      "map": "{n, plural, one {Update # map in {lieux}.} other {Update # maps in {lieux}.}}",
+      "script": "{n, plural, one {Update # script in {lieux}.} other {Update # scripts in {lieux}.}}",
+      "autre": "{n, plural, one {Update # file in {lieux}.} other {Update # files in {lieux}.}}"
+    },
+    "retire": {
+      "un": "Remove {nom}.",
+      "texture": "{n, plural, one {Remove # texture from {lieux}.} other {Remove # textures from {lieux}.}}",
+      "image": "{n, plural, one {Remove # image from {lieux}.} other {Remove # images from {lieux}.}}",
+      "modele": "{n, plural, one {Remove # model from {lieux}.} other {Remove # models from {lieux}.}}",
+      "son": "{n, plural, one {Remove # sound from {lieux}.} other {Remove # sounds from {lieux}.}}",
+      "map": "{n, plural, one {Remove # map from {lieux}.} other {Remove # maps from {lieux}.}}",
+      "script": "{n, plural, one {Remove # script from {lieux}.} other {Remove # scripts from {lieux}.}}",
+      "autre": "{n, plural, one {Remove # file from {lieux}.} other {Remove # files from {lieux}.}}"
+    }
+  },
+  "notification": {
+    "publies": "{n, plural, one {# content pack is online.} other {# content packs are online.}}",
+    "telecharges": "{n, plural, one {# content pack is downloaded.} other {# content packs are downloaded.}}",
+    "choix": "{n, plural, one {“{nom}”: choose a version for # file.} other {“{nom}”: choose a version for # files.}}",
+    "plus_recent": "“{nom}”: a newer version is online.",
+    "mise_a_jour_ratee": "“{nom}”: the new version was not sent. {cause}.",
+    "creation_ratee": "“{nom}” is not online yet. {cause}.",
+    "envoi_incertain": "“{nom}”: it is not known yet whether the upload worked. {cause}.",
+    "echec": "“{nom}”: {cause}.",
+    "pas_telecharge": "“{nom}” is not downloaded. {cause}.",
+    "autres": "{n, plural, one {And # more.} other {And # more.}}"
+  },
+  "discord": {
+    "un": "Content pack online: {nom}",
+    "plusieurs": "{n, plural, one {# content pack online} other {# content packs online}}",
+    "ligne": "{n, plural, one {{nom} version {version}, # file} other {{nom} version {version}, # files}}",
+    "pied": "{n, plural, one {Version {version}, # file.} other {Version {version}, # files.}}",
+    "pied_auteur": "{n, plural, one {Version {version}, # file. Published by {auteur}.} other {Version {version}, # files. Published by {auteur}.}}",
+    "auteur": "Published by {auteur}.",
+    "essai": {
+      "titre": "Test",
+      "texte": "Content pack announcements work."
+    }
+  },
+  "fenetre": {
+    "titre_lecture": "{nom}, read-only mode",
+    "ouvert_en_lecture": {
+      "titre": "The tool is open in read-only mode",
+      "detail": "Nothing can be published or replaced. Close this window, then open the tool again."
+    },
+    "ouvert_sans_lecture": {
+      "titre": "The tool is already open, not in read-only mode",
+      "detail": "It can publish and replace files. Close it, then open read-only mode again."
+    },
+    "reprise": "{nom} is taking over your data. Its window will open right after."
+  },
+  "assistant": {
+    "attend": "“{nom}”: an assistant is waiting for your answer."
+  },
+  "octets": {
+    "o": "{n} B",
+    "ko": "{n} KB",
+    "mo": "{n} MB",
+    "go": "{n} GB"
+  }
+}
