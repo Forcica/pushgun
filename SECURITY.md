@@ -12,6 +12,7 @@ Only the latest version is corrected.
 - A damaged or malicious file (GMA, texture, model, sound, image) that writes outside its folder or runs code.
 - A program that uses the MCP channel to go around the rights set in "Assistant (MCP)".
 - A leak of the Discord webhook address. Pushgun keeps it in the Windows Credential Manager, and never in its files or in its technical report.
+- An update that is installed without the signature of the author.
 
 A program that already runs with your Windows account can do what you can do. That alone is not a vulnerability of Pushgun.
 

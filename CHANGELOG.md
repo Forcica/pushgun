@@ -12,4 +12,5 @@ First public version.
 - Find files that another content pack of the same collection already has.
 - Files replaced or removed from your folders are kept for 30 days.
 - Let an assistant (MCP) look, ask for your approval, or act alone in the content packs that you tick.
+- Look for a new version, and install it after a click.
 - English and French.

@@ -32,6 +32,8 @@ Il faut Windows (64 bits), Steam, et un compte Steam qui possède Garry's Mod.
 
 **Windows affiche un avertissement bleu ?** « Windows a protégé votre ordinateur » apparaît parce que le programme n'a pas de certificat Windows, qui est payant. Si le fichier vient de la page des versions ci-dessus, clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
+Pushgun cherche une nouvelle version sur GitHub quand il s'ouvre, puis une fois par jour, et la propose. Rien ne s'installe sans ton clic. Cette recherche se coupe dans « Réglages ».
+
 **Mettre à jour à la main :** télécharge la nouvelle version et installe-la par-dessus l'ancienne. Tes réglages restent.
 
 **Désinstaller :** passe par « Applications installées » dans les paramètres de Windows. Tes Contents ne sont jamais touchés.
@@ -63,6 +65,8 @@ Certaines actions demandent toujours ton clic, comme créer un Content ou retire
 - Sur le Workshop : tes fichiers, ta note, et un court historique des versions, avec le nom Steam et le SteamID de la personne qui a publié.
 - Sur Discord : une annonce, seulement si tu donnes l'adresse d'un webhook.
 - Rien d'autre. Il n'y a ni compte Pushgun, ni statistiques d'utilisation.
+
+Pour chercher une nouvelle version, Pushgun lit une page sur GitHub. GitHub voit ton adresse internet, comme pour n'importe quelle page.
 
 Pushgun ne demande jamais ton mot de passe Steam : il passe par Steam, déjà ouvert sur ton PC. Il ne peut pas supprimer une page du Workshop.
 
