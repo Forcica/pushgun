@@ -1,14 +1,12 @@
 name: Sortie
 
-on:
-  push:
-    tags: ['v*']
+on: workflow_dispatch
 
 permissions:
   contents: read
 
 concurrency:
-  group: sortie-${{ github.ref }}
+  group: sortie
   cancel-in-progress: false
 
 env:
@@ -17,9 +15,11 @@ env:
 
 jobs:
   versions:
-    if: github.repository == 'Forcica/pushgun'
+    if: github.repository == 'Forcica/pushgun' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      etiquette: ${{ steps.lire.outputs.etiquette }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -27,7 +27,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
-      - run: node src-tauri/sortie/versions.mjs "$GITHUB_REF_NAME"
+      - id: lire
+        run: |
+          etiquette="v$(node src-tauri/sortie/versions.mjs)"
+          node src-tauri/sortie/versions.mjs "$etiquette"
+          echo "etiquette=$etiquette" >> "$GITHUB_OUTPUT"
 
   construire:
     needs: versions
@@ -54,7 +58,7 @@ jobs:
           retention-days: 3
 
   publier:
-    needs: construire
+    needs: [versions, construire]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: sortie
@@ -80,9 +84,10 @@ jobs:
       - name: Brouillon
         env:
           GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ needs.versions.outputs.etiquette }}
         run: |
           node src-tauri/sortie/preparer.mjs sortie > a-joindre.txt
           cat a-joindre.txt
           mapfile -t fichiers < <(sed 's#^#sortie/#' a-joindre.txt)
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
-            --title "$GITHUB_REF_NAME" --notes-file sortie/notes.md "${fichiers[@]}"
+          gh release create "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+            --title "$ETIQUETTE" --notes-file sortie/notes.md "${fichiers[@]}"

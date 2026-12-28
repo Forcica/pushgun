@@ -1,6 +1,6 @@
 # Sortir une version
 
-GitHub construit, signe et prépare tout. Il reste deux gestes à l'auteur : poser une étiquette, puis relire le brouillon et cliquer sur « Publish ».
+GitHub construit, signe et prépare tout. Il reste deux gestes à l'auteur : lancer « Sortie », puis essayer le brouillon et cliquer sur « Publish release ».
 
 ## 1. Une seule fois : la clé
 
@@ -25,7 +25,7 @@ Exemple avec la 0.6.0.
 1. Le même numéro à trois endroits : `version` dans `src-tauri/tauri.conf.json`, `version` dans `Cargo.toml`, et un titre `## 0.6.0` en haut de `CHANGELOG.md`, avec les nouveautés dessous. L'outil les montre telles quelles, en texte simple. `node src-tauri/sortie/versions.mjs` vérifie.
 2. Si une bibliothèque a changé : `node src-tauri/sortie/mentions.mjs`.
 3. Envoyer le code, et attendre que « Verifier » soit vert.
-4. Poser l'étiquette `v0.6.0` et l'envoyer : `git tag v0.6.0`, puis `git push origin v0.6.0`.
+4. Sur GitHub : « Actions », « Sortie », « Run workflow », puis le bouton vert « Run workflow ». L'étiquette `v0.6.0` se pose toute seule à la publication.
 5. Une demi-heure après, un brouillon attend dans « Releases ». Il contient :
 
 | Fichier | Pour |
@@ -37,13 +37,13 @@ Exemple avec la 0.6.0.
 
 6. Télécharger l'installeur du brouillon, l'essayer, puis « Edit » et « Publish release ». Les outils ouverts la proposent dans la journée, les autres à leur prochaine ouverture.
 
-Une étiquette différente du numéro arrête tout avant de construire. Une clé publique vide aussi : cette version ne pourrait jamais se mettre à jour. Pour retirer une mauvaise version : en publier une autre, avec un numéro plus grand. L'outil ne revient jamais en arrière.
+Des numéros qui ne sont pas égaux arrêtent tout avant de construire. Une clé publique vide aussi : cette version ne pourrait jamais se mettre à jour. Pour retirer une mauvaise version : en publier une autre, avec un numéro plus grand. L'outil ne revient jamais en arrière.
 
 ## 3. Ce que fait GitHub
 
 **`verifier.yml`**, à chaque envoi et à chaque demande de fusion. Sous Linux : versions, interface, licences, forme, clippy, tous les essais. Sous Windows : construction, essais des mises à jour avec de vrais programmes lancés, installation, installation par-dessus avec un assistant ouvert, désinstallation, et fabrication d'une clé jetable avec le fichier `.cmd`.
 
-**`sortie.yml`**, à chaque étiquette `v…`, seulement dans le dépôt d'origine. Trois étapes séparées : vérifier les versions ; construire sous Windows, sans aucun secret ; signer et préparer le brouillon, sans rien construire.
+**`sortie.yml`**, au clic sur « Run workflow », seulement depuis `main` et dans le dépôt d'origine. Trois étapes séparées : vérifier les versions ; construire sous Windows, sans aucun secret ; signer et préparer le brouillon, sans rien construire.
 
 - Les secrets n'existent que dans la dernière étape. Une demande de fusion ne lance que `verifier.yml`, qui n'en lit aucun et n'a que le droit de lire le code.
 - Chaque action est désignée par son empreinte, pas par son nom de version. Toutes viennent de GitHub :
