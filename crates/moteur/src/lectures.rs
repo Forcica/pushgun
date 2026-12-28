@@ -231,7 +231,11 @@ mod tests {
             geste();
             attendre(&|| !Arc::ptr_eq(&avant, &lire()), quoi);
         }
-        attendre(&|| lectures.connait(bac.path()), "à la fin");
+        let connu = || {
+            lire();
+            lectures.connait(bac.path())
+        };
+        attendre(&connu, "à la fin");
         fs::remove_dir_all(bac.path().join("lua")).unwrap();
     }
 }

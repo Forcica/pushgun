@@ -106,7 +106,7 @@ pub fn arreter_les_programmes(du_relais: &Path) {
             }
             let image = image_de(processus).and_then(|image| entier(&image));
             let a_nous = image.is_some_and(|image| {
-                image == ici || dossier.as_ref().is_some_and(|d| image.starts_with(d))
+                est_l_outil(&image, &ici) || dossier.as_ref().is_some_and(|d| image.starts_with(d))
             });
             if a_nous && TerminateProcess(processus, 0) != 0 {
                 WaitForSingleObject(processus, 5_000);
@@ -114,6 +114,17 @@ pub fn arreter_les_programmes(du_relais: &Path) {
             CloseHandle(processus);
         }
     }
+}
+
+fn est_l_outil(image: &Path, ici: &Path) -> bool {
+    let texte = |chemin: &Path| {
+        let nom = chemin.file_name().unwrap_or_default();
+        nom.to_string_lossy().to_lowercase()
+    };
+    let (nom, attendu) = (texte(image), texte(ici));
+    let suite = nom.strip_prefix(&attendu);
+    image.parent() == ici.parent()
+        && suite.is_some_and(|s| s.is_empty() || (s.starts_with('.') && s.ends_with(".ancien")))
 }
 
 fn programmes() -> Vec<u32> {
@@ -171,4 +182,20 @@ pub fn notifier(app: &AppHandle, texte: &str) {
             Ok(())
         })
         .show();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn un_programme_ecarte_reste_l_outil() {
+        let ici = Path::new(r"C:\Outil\Pushgun.exe");
+        let est = |image: &str| est_l_outil(Path::new(image), ici);
+        assert!(est(r"C:\Outil\Pushgun.exe"));
+        assert!(est(r"C:\Outil\pushgun.exe.4182730.ancien"));
+        assert!(!est(r"C:\Outil\Pushgun.exe.copie"));
+        assert!(!est(r"C:\Outil\Autre.exe"));
+        assert!(!est(r"C:\Ailleurs\Pushgun.exe.4182730.ancien"));
+    }
 }
