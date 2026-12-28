@@ -90,9 +90,11 @@ jobs:
           PATH="$PWD/src-tauri/steam:$PATH" cargo test --locked -p application --bin application
           PATH="$PWD/src-tauri/steam:$PATH" cargo test --locked -p moteur --lib
       - name: Installeur
+        if: ${{ !cancelled() }}
         shell: pwsh
         run: ./src-tauri/sortie/essayer-l-installeur.ps1 sortie
       - name: Fichier de la cle
+        if: ${{ !cancelled() }}
         shell: cmd
         env:
           ESSAI_DE_LA_CLE: ${{ runner.temp }}\cle

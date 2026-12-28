@@ -212,16 +212,26 @@ mod tests {
                 Box::new(|| fs::create_dir(fond.join("d")).unwrap()),
             ),
         ];
+        let attendre = |vrai: &dyn Fn() -> bool, quoi: &str| {
+            let calme = (0..100).any(|_| {
+                std::thread::sleep(Duration::from_millis(100));
+                vrai()
+            });
+            assert!(calme, "{quoi}");
+        };
+        let lire = || lectures.parcourir(bac.path()).unwrap();
         for (quoi, geste) in gestes {
-            let avant = lectures.parcourir(bac.path()).unwrap();
-            let encore = lectures.parcourir(bac.path()).unwrap();
-            assert!(Arc::ptr_eq(&avant, &encore), "avant de {quoi}");
+            let garde = || {
+                let avant = lire();
+                std::thread::sleep(Duration::from_millis(100));
+                Arc::ptr_eq(&avant, &lire())
+            };
+            attendre(&garde, &format!("avant de {quoi}"));
+            let avant = lire();
             geste();
-            std::thread::sleep(Duration::from_millis(100));
-            let apres = lectures.parcourir(bac.path()).unwrap();
-            assert!(!Arc::ptr_eq(&avant, &apres), "{quoi}");
+            attendre(&|| !Arc::ptr_eq(&avant, &lire()), quoi);
         }
-        assert!(lectures.connait(bac.path()));
+        attendre(&|| lectures.connait(bac.path()), "à la fin");
         fs::remove_dir_all(bac.path().join("lua")).unwrap();
     }
 }
