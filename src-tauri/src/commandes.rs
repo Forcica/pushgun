@@ -2,8 +2,9 @@ use crate::choisies::Choisies;
 use crate::fenetre::Fenetre;
 use crate::lancement::EnDemonstration;
 use coeur::types::{
-    Apercu, Changements, Choix, Content, Cote, Creation, DemandeEnvoi, Demarrage, Doublons, Fiche,
-    Id, LienPropose, ModificationFiche, Rapport, Reglages, Tache, Version,
+    Apercu, Changements, Choix, Content, Cote, Creation, DemandeEnvoi, Demarrage, Destination,
+    Doublons, Fiche, Id, LienPropose, ModificationFiche, Rapport, Reglages, SalonVoulu, Tache,
+    Version,
 };
 use coeur::{Erreur, Resultat};
 use moteur::Moteur;
@@ -24,8 +25,10 @@ pub fn toutes() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         demarrage,
         lire_reglages,
         ecrire_reglages,
-        regler_discord,
-        tester_discord,
+        enregistrer_salon,
+        retirer_salon,
+        tester_salon,
+        annonce_prevue,
         proposer_liens,
         demander_images,
         enregistrer_liens,
@@ -105,13 +108,23 @@ async fn ecrire_reglages(moteur: EtatMoteur<'_>, reglages: Reglages) -> Resultat
 }
 
 #[tauri::command]
-async fn regler_discord(moteur: EtatMoteur<'_>, url: Option<String>) -> Resultat<()> {
-    faire(moteur, |m| m.regler_discord(url)).await
+async fn enregistrer_salon(moteur: EtatMoteur<'_>, salon: SalonVoulu) -> Resultat<()> {
+    faire(moteur, |m| m.enregistrer_salon(salon)).await
 }
 
 #[tauri::command]
-async fn tester_discord(moteur: EtatMoteur<'_>) -> Resultat<()> {
-    faire(moteur, |m| m.tester_discord()).await
+async fn retirer_salon(moteur: EtatMoteur<'_>, id: String) -> Resultat<()> {
+    faire(moteur, move |m| m.retirer_salon(&id)).await
+}
+
+#[tauri::command]
+async fn tester_salon(moteur: EtatMoteur<'_>, id: String) -> Resultat<()> {
+    faire(moteur, move |m| m.tester_salon(&id)).await
+}
+
+#[tauri::command]
+async fn annonce_prevue(moteur: EtatMoteur<'_>, id: Id) -> Resultat<Option<Destination>> {
+    faire(moteur, move |m| Ok(m.annonce_prevue(&id))).await
 }
 
 // ─── Liens ───────────────────────────────────────────────────────────────────────────────────────

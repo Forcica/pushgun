@@ -1,7 +1,9 @@
 use super::banc::Banc;
 use super::serveurs::FauxDiscord;
 use super::PATIENCE;
-use coeur::types::{Content, DemandeEnvoi, Etat, LienPropose, OrigineLien, Phase, Sens, Tache};
+use coeur::types::{
+    Content, DemandeEnvoi, Etat, LienPropose, OrigineLien, Phase, SalonVoulu, Sens, Tache,
+};
 use moteur::Moteur;
 use std::fs;
 use std::sync::Arc;
@@ -18,6 +20,17 @@ pub fn sans_vignettes(content: Content) -> Content {
     Content {
         vignettes: Vec::new(),
         ..content
+    }
+}
+
+#[allow(dead_code)]
+pub fn tout_annoncer(url: String) -> SalonVoulu {
+    SalonVoulu {
+        id: None,
+        nom: String::new(),
+        url: Some(url),
+        contents: None,
+        contributeurs: false,
     }
 }
 
@@ -70,7 +83,7 @@ impl Banc {
         m.enregistrer_liens(liens).unwrap();
     }
 
-    fn patienter(&self, m: &Moteur, pret: impl Fn() -> bool) {
+    pub fn patienter(&self, m: &Moteur, pret: impl Fn() -> bool) {
         let debut = Instant::now();
         while !pret() {
             assert!(

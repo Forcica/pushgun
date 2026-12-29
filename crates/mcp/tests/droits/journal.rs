@@ -15,7 +15,7 @@ fn rien_de_prive_dans_le_journal() {
     let s = Scene::nouvelle(Niveau::Regarder);
     s.donner_collection();
     let discord = s.b.discord();
-    let _ = s.m.regler_discord(Some(discord.adresse()));
+    let _ = s.m.enregistrer_salon(tout_annoncer(discord.adresse()));
     s.m.journal()
         .erreur(r"C:\Users\Lina Dupont\AppData\Local\x.json: denied");
     s.m.journal()

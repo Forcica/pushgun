@@ -18,7 +18,7 @@ fn discord_muet() {
         drop(clients);
     });
     let m = b.ouvrir();
-    m.regler_discord(Some(format!("{prefixe}api/webhooks/1/{JETON}")))
+    m.enregistrer_salon(tout_annoncer(format!("{prefixe}api/webhooks/1/{JETON}")))
         .unwrap();
     verifier(&b, &m, 5);
     m.publier(vec![b.demande(5, "Muet")]).unwrap();
@@ -50,7 +50,8 @@ fn note_piegee_sur_discord() {
     let b = Banc::installe();
     let discord = b.discord();
     let m = b.ouvrir();
-    m.regler_discord(Some(discord.adresse())).unwrap();
+    m.enregistrer_salon(tout_annoncer(discord.adresse()))
+        .unwrap();
     m.verifier(None).unwrap();
     let longue = format!(
         "@everyone <@&123> [clic](https://pirate.fr) \u{202e}{}",

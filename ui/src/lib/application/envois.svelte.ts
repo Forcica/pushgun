@@ -28,7 +28,7 @@ export class Envois {
           chemins: null,
           exclure: [],
           note: await lectures.noteDe(id),
-          discord: reglages.discordConfigure && reglages.discordActif,
+          discord: reglages.discordActif,
           retraitsConfirmes: false,
         })),
       )

@@ -59,6 +59,10 @@ interface Action {
 const auRepos = (e: Ecran) =>
   expect(e.bouton('gauche.verifier')).not.toHaveAttribute('aria-busy', { timeout: 20_000 })
 const reglages = (e: Ecran) => e.bouton('gauche.reglages').click()
+const webhook = async (e: Ecran) => {
+  await reglages(e)
+  await e.dansLaBoite('discord.ajouter').click()
+}
 const chercher = (e: Ecran, nom: string) =>
   e.page.getByLabel(e.dit('gauche.rechercher_content')).fill(nom)
 const boutonDeLEnTete = (cle: string) => (e: Ecran) =>
@@ -202,9 +206,9 @@ const ACTIONS: Action[] = [
     clic: (e) => e.dansLaBoite('reglages.journal'),
   },
   {
-    quoi: 'réglages : l’aide de Discord',
-    avant: reglages,
-    clic: (e) => e.dansLaBoite('reglages.discord_aide'),
+    quoi: 'webhook : où trouver son adresse',
+    avant: webhook,
+    clic: (e) => e.dansLaBoite('discord.aide'),
   },
   {
     quoi: 'réglages : changer les droits d’un assistant',
@@ -223,15 +227,14 @@ const ACTIONS: Action[] = [
     clic: (e) => e.dansLaBoite('assistant.copier'),
   },
   {
-    quoi: 'réglages : coller l’adresse Discord',
-    avant: reglages,
-    clic: (e) => e.boite.getByLabel(e.dit('reglages.discord')),
-    geste: async (e) => {
+    quoi: 'webhook : l’enregistrer',
+    avant: async (e) => {
+      await webhook(e)
       await e.boite
-        .getByLabel(e.dit('reglages.discord'))
+        .getByLabel(e.dit('discord.adresse'))
         .fill('https://discord.com/api/webhooks/1/a')
-      await e.page.keyboard.press('Tab')
     },
+    clic: (e) => e.dansLaBoite('discord.enregistrer'),
   },
 ]
 

@@ -396,6 +396,10 @@
       "titre": "The Discord announcement was not sent",
       "detail": "Your content pack is online."
     },
+    "trop_de_webhooks": {
+      "titre": "You already have ten webhooks",
+      "detail": "Remove one, or add your content packs to an existing webhook."
+    },
     "discord_essai": {
       "titre": "The test did not arrive",
       "detail": "Discord is not answering. Check your connection, then try again."

@@ -22,6 +22,7 @@ function allonger(texte: string, cle: string): string {
 if (parametres.get('langue') === 'longue') langue.essai.transformer = allonger
 
 const LENTEUR = 3000
+const WEBHOOK = /^https:\/\/(\w+\.)?discord\.com\/api\/webhooks\//
 
 let lectures = 0
 function surprendre(f: FicheDemo) {
@@ -61,16 +62,37 @@ const moteur: Moteur = {
   },
   async ecrireReglages(reglages) {
     await pause(40)
-    Object.assign(monde.reglages, structuredClone(reglages))
+    const { salons, discordConfigure } = monde.reglages
+    Object.assign(monde.reglages, structuredClone(reglages), { salons, discordConfigure })
   },
-  async reglerDiscord(url) {
+  async enregistrerSalon({ url, ...voulu }) {
     await pause(200)
-    if (url !== null && !/^https:\/\/(\w+\.)?discord\.com\/api\/webhooks\//.test(url))
-      throw PANNES.discordRefus()
-    monde.reglages.discordConfigure = url !== null
+    const { salons } = monde.reglages
+    if (url === null ? voulu.id === null : !WEBHOOK.test(url)) throw PANNES.discordRefus()
+    const id = voulu.id ?? String(Math.max(0, ...salons.map((s) => Number(s.id))) + 1)
+    const pris = (c: string) => voulu.contents?.includes(c) ?? false
+    const sans = (contents: string[] | null) =>
+      contents?.filter((c) => !pris(c)) ?? (voulu.contents ? null : [])
+    const neufs = salons.map((s) =>
+      s.id === id ? { ...voulu, id } : { ...s, contents: sans(s.contents) },
+    )
+    monde.reglages.salons = voulu.id === null ? [...neufs, { ...voulu, id }] : neufs
+    monde.reglages.discordConfigure = true
   },
-  async testerDiscord() {
+  async retirerSalon(id) {
+    await pause(80)
+    monde.reglages.salons = monde.reglages.salons.filter((s) => s.id !== id)
+    monde.reglages.discordConfigure = monde.reglages.salons.length > 0
+  },
+  async testerSalon() {
     await pause(600)
+  },
+  async annoncePrevue(id) {
+    const { discordActif, salons } = monde.reglages
+    if (!discordActif) return null
+    const salon = salons.find((s) => s.contents?.includes(id)) ?? salons.find((s) => !s.contents)
+    if (salon) return { nom: salon.nom, de: null }
+    return monde.discordDe ? { nom: '', de: monde.discordDe } : null
   },
 
   async demanderImages(ids) {

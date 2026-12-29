@@ -29,6 +29,7 @@ type Boite =
   | { nom: 'tout' }
   | { nom: 'reglages' }
   | { nom: 'assistant' }
+  | { nom: 'webhook'; id: string | null }
   | { nom: 'fermer' }
   | ({ nom: 'nouveautes' } & Nouveautes)
   | { nom: 'quel'; dossier: string; ancien: Id | null }
@@ -37,6 +38,7 @@ const REGLAGES_VIDES: Reglages = {
   dossiers: [],
   discordActif: false,
   discordConfigure: false,
+  salons: [],
   exclureInutiles: false,
   joursSauvegarde: 30,
   chercheMaj: true,

@@ -744,6 +744,23 @@ export const RARES: Vue[] = [
     },
   },
   { nom: 'reglages-discord', scene: 'discord', faire: (e) => e.bouton('gauche.reglages').click() },
+  {
+    nom: 'webhook-neuf',
+    scene: 'discord',
+    faire: async (e) => {
+      await e.bouton('gauche.reglages').click()
+      await e.dansLaBoite('discord.ajouter').click()
+    },
+  },
+  {
+    nom: 'webhook-contributeurs',
+    scene: 'discord',
+    faire: async (e) => {
+      await e.bouton('gauche.reglages').click()
+      await e.dansLaBoite('discord.modifier_nom', { nom: 'Cartes' }).click()
+    },
+  },
+  { nom: 'annonce-chez-un-autre', scene: 'discord-recu' },
 
   // ─── Premier lancement ─────────────────────────────────────────────────────────────────────────
 

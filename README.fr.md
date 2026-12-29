@@ -63,7 +63,8 @@ Certaines actions demandent toujours ton clic, comme créer un Content ou retire
 ## Ce qui part en ligne
 
 - Sur le Workshop : tes fichiers, ta note, et un court historique des versions, avec le nom Steam et le SteamID de la personne qui a publié.
-- Sur Discord : une annonce, seulement si tu donnes l'adresse d'un webhook.
+- Sur Discord : une annonce, seulement si tu donnes l'adresse d'un webhook, ou si la personne qui gère le Content partage la sienne avec les contributeurs. La ligne au-dessus du bouton Publier le dit.
+- Avec ce partage : une copie chiffrée de l'adresse du webhook dans la fiche du Content sur le Workshop, une par contributeur. Seul leur Pushgun peut l'ouvrir. La fiche contient aussi leur SteamID et une clé publique.
 - Rien d'autre. Il n'y a ni compte Pushgun, ni statistiques d'utilisation.
 
 Pour chercher une nouvelle version, Pushgun lit une page sur GitHub. GitHub voit ton adresse internet, comme pour n'importe quelle page.

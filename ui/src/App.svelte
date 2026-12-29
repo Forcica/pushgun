@@ -9,6 +9,7 @@
   import Quitter from './boites/Quitter.svelte'
   import Reglages from './boites/reglages/Reglages.svelte'
   import Tout from './boites/Tout.svelte'
+  import Webhook from './boites/Webhook.svelte'
   import Droite from './droite/Droite.svelte'
   import Gauche from './gauche/Gauche.svelte'
   import Bandes from './haut/Bandes.svelte'
@@ -85,6 +86,8 @@
       <Nouveautes version={app.boite.version} notes={app.boite.notes} />
     {:else if app.boite.nom === 'assistant'}
       <Assistant />
+    {:else if app.boite.nom === 'webhook'}
+      <Webhook id={app.boite.id} />
     {:else}
       <Quitter />
     {/if}

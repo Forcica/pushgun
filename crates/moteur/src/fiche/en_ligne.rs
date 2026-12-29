@@ -20,6 +20,8 @@ pub struct EnLigneConnu {
     pub titre: String,
     pub metadonnees: Option<String>,
     pub introuvable: bool,
+    #[serde(default)]
+    pub proprietaire: Option<u64>,
 }
 
 impl EnLigneConnu {
@@ -30,6 +32,7 @@ impl EnLigneConnu {
             titre: details.titre.clone(),
             metadonnees: details.metadonnees.clone(),
             introuvable: !details.trouve,
+            proprietaire: Some(details.proprietaire).filter(|p| *p != 0),
         }
     }
 

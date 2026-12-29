@@ -90,6 +90,7 @@ impl Moteur {
             discord: prepare.demande.discord,
         };
         self.oublier_tache(cle);
+        self.noter_ma_version(&fiche.id, suspens.version);
         self.finir(cle, Phase::Fini, erreur, Some(annonce));
         Ok(())
     }
@@ -118,18 +119,26 @@ impl Moteur {
         }
         .comptes();
         let date = self.heure(prepare.base.maj_le);
-        let metadonnees = Metadonnees::suivantes(
+        let steam_id = steam.steam_id.unwrap_or_default().to_string();
+        let auteur = steam.nom.as_deref().unwrap_or_default();
+        let mut metadonnees = Metadonnees::suivantes(
             en_ligne,
             Some(&prepare.base),
             Version {
-                steam_id: &steam.steam_id.unwrap_or_default().to_string(),
-                auteur: steam.nom.as_deref().unwrap_or_default(),
+                steam_id: &steam_id,
+                auteur,
                 date,
                 note: &prepare.demande.note,
                 comptes,
                 fichiers: &prepare.fichiers,
             },
         );
+        let annoncee = prepare.demande.discord && self.webhook_de(&prepare.fiche.id).is_some();
+        if let Some(passage) = metadonnees.historique.first_mut() {
+            passage.annoncee = annoncee;
+        }
+        metadonnees.partage =
+            self.partager(&prepare.fiche, fiche_en_ligne.as_ref(), (&steam_id, auteur));
         let suspens = Suspens {
             id: Some(prepare.fiche.id.clone()),
             dossier: prepare.fiche.dossier(),

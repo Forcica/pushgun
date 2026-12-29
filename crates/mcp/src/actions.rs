@@ -142,8 +142,7 @@ fn publier(assistant: &Assistant, arguments: Map<String, Value>) -> Result<Proje
     let content = avec_dossier(assistant, &demande.content_id)?;
     let note = note(demande.note)?;
     let prevu = assistant.moteur.envoi_prevu(&content.id)?;
-    let reglages = assistant.moteur.lire_reglages();
-    let discord = reglages.discord_actif && reglages.discord_configure;
+    let discord = assistant.moteur.annonce_prevue(&content.id).is_some();
     let liste = Liste::de(prevu.partent.clone());
     let pertes: Vec<String> = liste.retires().map(str::to_owned).collect();
     let toujours = if trop(assistant, &content.id, "publish", &pertes, prevu.en_ligne) {

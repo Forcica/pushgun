@@ -32,6 +32,7 @@ export interface Monde {
   reconnu: boolean
   reprises: { id: Id; terminee: boolean }[]
   racineAbsente: boolean
+  discordDe: string | null
   surprise: 'ligne' | 'dossier' | 'muet' | null
   lancer: Id[]
   montrer: boolean
@@ -61,6 +62,7 @@ export function preparer(scene: string): Monde {
       dossiers: [RACINE],
       discordActif: false,
       discordConfigure: false,
+      salons: [],
       exclureInutiles: false,
       joursSauvegarde: 30,
       chercheMaj: scene !== 'maj-a-la-main',
@@ -74,6 +76,7 @@ export function preparer(scene: string): Monde {
     reconnu: scene === 'reconnu',
     reprises: [],
     racineAbsente: scene === 'racine',
+    discordDe: null,
     surprise: null,
     lancer: [],
     montrer: scene === 'montrer-envois',
@@ -155,7 +158,18 @@ export function preparer(scene: string): Monde {
   if (scene === 'montrer-envois') monde.lancer = [armes.c.id]
   if (scene === 'discord') {
     armes.panne = 'discord'
-    Object.assign(monde.reglages, { discordActif: true, discordConfigure: true })
+    Object.assign(monde.reglages, {
+      discordActif: true,
+      discordConfigure: true,
+      salons: [
+        { id: '1', nom: '', contents: null, contributeurs: false },
+        { id: '2', nom: 'Cartes', contents: [map.c.id], contributeurs: true },
+      ],
+    })
+  }
+  if (scene === 'discord-recu') {
+    monde.reglages.discordActif = true
+    monde.discordDe = 'Léo'
   }
   if (scene === 'a-verifier') {
     Object.assign(armes.c, { etat: 'inconnu', baseVersion: null })

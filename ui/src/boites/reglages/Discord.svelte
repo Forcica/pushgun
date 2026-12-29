@@ -1,85 +1,69 @@
 <script lang="ts">
-  import Attente from '../../composants/Attente.svelte'
   import Bouton from '../../composants/Bouton.svelte'
-  import PhraseErreur from '../../composants/PhraseErreur.svelte'
   import { app } from '../../lib/application.svelte'
-  import { quiDure } from '../../lib/attente'
-  import { Essai } from '../../lib/essai.svelte'
+  import { nomDuSalon } from '../../lib/salons'
   import { t } from '../../lib/textes'
+  import type { Salon } from '../../lib/types'
   import CaseDeReglage from './CaseDeReglage.svelte'
 
-  const { reglages } = $derived(app)
-  const essai = new Essai()
-  let adresseEnRoute = $state(false)
-  let webhook = $state('')
-  let essaiParti = $state(false)
+  const { salons } = $derived(app.reglages)
 
-  const garderAdresse = () =>
-    essai.faire(async () => {
-      const url = webhook.trim()
-      if (!url) return
-      adresseEnRoute = true
-      await app.moteur.reglerDiscord(url).finally(() => (adresseEnRoute = false))
-      app.reglages = { ...reglages, discordConfigure: true }
-      await app.ecrireReglages({ discordActif: true })
-      webhook = ''
-    })
-  const retirerAdresse = () =>
-    essai.faire(async () => {
-      await app.moteur.reglerDiscord(null)
-      app.reglages = { ...reglages, discordConfigure: false }
-      essaiParti = false
-    })
-  const envoyerEssai = () =>
-    essai.faire(async () => {
-      essaiParti = false
-      await app.moteur.testerDiscord()
-      essaiParti = true
-    })
+  function pourQuoi({ contents }: Salon): string {
+    if (contents) return t('discord.pour', { n: contents.length })
+    return t(salons.length > 1 ? 'discord.pour_le_reste' : 'discord.pour_tout')
+  }
 </script>
 
 <div class="etiquette">
-  <label for="webhook">{t('reglages.discord')}</label>
-  {#if reglages.discordConfigure}
+  <span>{t('reglages.discord')}</span>
+  {#if salons.length}
     <CaseDeReglage cle="discordActif">{t('reglages.discord_actif')}</CaseDeReglage>
-    <div class="rang">
-      <Bouton onclick={envoyerEssai}>
-        {t(essaiParti ? 'reglages.discord_essai_parti' : 'reglages.discord_essai')}
-      </Bouton>
-      <Bouton onclick={retirerAdresse}>{t('reglages.discord_retirer')}</Bouton>
-    </div>
+    <ul>
+      {#each salons as salon (salon.id)}
+        {const nom = $derived(nomDuSalon(salon))}
+        <li>
+          <div>
+            <p class="coupe" data-nom>{nom}</p>
+            <p class="doux petit">{pourQuoi(salon)}</p>
+          </div>
+          <button
+            type="button"
+            class="lien"
+            aria-label={t('discord.modifier_nom', { nom })}
+            onclick={() => (app.boite = { nom: 'webhook', id: salon.id })}
+          >
+            {t('discord.modifier')}
+          </button>
+        </li>
+      {/each}
+    </ul>
   {:else}
-    <input
-      id="webhook"
-      class="champ"
-      type="url"
-      autocomplete="off"
-      spellcheck="false"
-      placeholder={t('reglages.discord_vide')}
-      disabled={adresseEnRoute}
-      bind:value={webhook}
-      onchange={garderAdresse}
-    />
-    {#if adresseEnRoute}
-      <Attente texte={t('reglages.discord_verification')} />
-    {/if}
-    <p class="petit">
-      <button
-        type="button"
-        class="lien"
-        onclick={quiDure(() => app.faire(app.moteur.ouvrirAideDiscord()))}
-      >
-        {t('reglages.discord_aide')}
-      </button>
-    </p>
+    <p class="doux petit">{t('discord.quoi')}</p>
   {/if}
-  {#if essai.erreur}<PhraseErreur erreur={essai.erreur} />{/if}
+  <div>
+    <Bouton onclick={() => (app.boite = { nom: 'webhook', id: null })}>
+      {t('discord.ajouter')}
+    </Bouton>
+  </div>
 </div>
 
 <style>
-  .rang {
+  ul {
+    padding-block: 3px;
+    border-radius: 9px;
+    background: var(--haut);
+  }
+  li {
     display: flex;
-    gap: 8px;
+    gap: 12px;
     align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+  }
+  li > div {
+    min-width: 0;
+  }
+  .lien {
+    flex: none;
   }
 </style>

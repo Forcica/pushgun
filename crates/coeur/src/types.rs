@@ -392,6 +392,34 @@ pub struct Reglages {
     pub langue: Option<String>,
     #[serde(default = "par_defaut")]
     pub cherche_maj: bool,
+    #[serde(default)]
+    pub salons: Vec<Salon>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Salon {
+    pub id: String,
+    pub nom: String,
+    pub contents: Option<Vec<Id>>,
+    pub contributeurs: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SalonVoulu {
+    pub id: Option<String>,
+    pub nom: String,
+    pub url: Option<String>,
+    pub contents: Option<Vec<Id>>,
+    pub contributeurs: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Destination {
+    pub nom: String,
+    pub de: Option<String>,
 }
 
 fn par_defaut() -> bool {

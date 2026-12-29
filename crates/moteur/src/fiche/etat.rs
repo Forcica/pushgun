@@ -121,6 +121,10 @@ impl Fiche {
 // ─── Comparer ────────────────────────────────────────────────────────────────────────────────────
 
 impl EtatFiche {
+    pub fn proprietaire(&self) -> Option<u64> {
+        self.garde.en_ligne.as_ref()?.proprietaire
+    }
+
     fn regarder<'a>(&mut self, fichiers: impl Iterator<Item = &'a FichierLocal> + Clone) {
         let dates = fichiers.clone().map(|f| f.date);
         let derniere = dates.filter(|d| (0..i64::MAX).contains(d)).max();

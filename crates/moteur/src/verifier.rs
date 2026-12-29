@@ -74,6 +74,9 @@ impl Moteur {
             }
             self.laisser_dormir();
         }
+        if resultat.is_ok() {
+            self.annoncer_les_autres();
+        }
         self.chercher_images(&fiches.iter().map(|f| f.item).collect::<Vec<_>>());
         if let Some(absent) = absent {
             return Err(erreurs::racine_absente(&absent));

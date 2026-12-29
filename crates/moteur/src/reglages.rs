@@ -1,6 +1,6 @@
 use crate::liens::{contient, meme_chemin};
 use crate::noms;
-use coeur::types::{CollectionLue, Id, Reglages};
+use coeur::types::{CollectionLue, Id, Reglages, Salon};
 use coeur::{Erreur, Langue, Resultat};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -19,6 +19,7 @@ pub struct ReglagesGardes {
     pub cherche_maj: bool,
     pub ignores: Vec<String>,
     pub collection: Option<CollectionLue>,
+    pub salons: Vec<Salon>,
 }
 
 impl Default for ReglagesGardes {
@@ -32,20 +33,22 @@ impl Default for ReglagesGardes {
             cherche_maj: true,
             ignores: Vec::new(),
             collection: None,
+            salons: Vec::new(),
         }
     }
 }
 
 impl ReglagesGardes {
-    pub fn vus(&self, discord_configure: bool) -> Reglages {
+    pub fn vus(&self) -> Reglages {
         Reglages {
             dossiers: self.dossiers.clone(),
             discord_actif: self.discord_actif,
-            discord_configure,
+            discord_configure: !self.salons.is_empty(),
             exclure_inutiles: self.exclure_inutiles,
             jours_sauvegarde: self.jours_sauvegarde,
             langue: self.langue.clone(),
             cherche_maj: self.cherche_maj,
+            salons: self.salons.clone(),
         }
     }
 
@@ -71,6 +74,35 @@ impl ReglagesGardes {
         self.cherche_maj = voulus.cherche_maj;
         self.jours_sauvegarde = voulus.jours_sauvegarde.min(JOURS_MAX);
         Ok(())
+    }
+
+    pub fn reprendre_les_webhooks(&mut self, connus: impl Iterator<Item = String>) {
+        for id in connus {
+            if self.salons.iter().any(|s| s.id == id) {
+                continue;
+            }
+            let libre = self.salons.iter().all(|s| s.contents.is_some());
+            self.salons.push(Salon {
+                id,
+                nom: String::new(),
+                contents: (!libre).then(Vec::new),
+                contributeurs: false,
+            });
+        }
+    }
+
+    pub fn garder_salon(&mut self, salon: Salon) {
+        for autre in self.salons.iter_mut().filter(|s| s.id != salon.id) {
+            match (&mut autre.contents, &salon.contents) {
+                (Some(siens), Some(pris)) => siens.retain(|id| !pris.contains(id)),
+                (sien @ None, None) => *sien = Some(Vec::new()),
+                _ => {}
+            }
+        }
+        match self.salons.iter_mut().find(|s| s.id == salon.id) {
+            Some(place) => *place = salon,
+            None => self.salons.push(salon),
+        }
     }
 
     pub fn garder_dossiers(&mut self, addons: &[PathBuf]) {
@@ -126,11 +158,37 @@ mod tests {
         let mut reglages = d_avant;
         let voulus = Reglages {
             cherche_maj: false,
-            ..reglages.vus(false)
+            ..reglages.vus()
         };
         reglages.appliquer(voulus).unwrap();
         let gardes = serde_json::to_string(&reglages).unwrap();
         let relus: ReglagesGardes = serde_json::from_str(&gardes).unwrap();
-        assert!(!relus.vus(false).cherche_maj);
+        assert!(!relus.vus().cherche_maj);
+    }
+
+    #[test]
+    fn un_content_a_un_seul_webhook() {
+        let salon = |id: &str, contents: Option<&[&str]>| Salon {
+            id: id.into(),
+            nom: String::new(),
+            contents: contents.map(|c| c.iter().map(|id| (*id).to_owned()).collect()),
+            contributeurs: false,
+        };
+        let mut r = ReglagesGardes::default();
+        r.reprendre_les_webhooks(["1".to_owned()].into_iter());
+        assert_eq!(r.salons, [salon("1", None)], "l'ancien webhook sert à tout");
+        r.garder_salon(salon("2", Some(&["5", "8"])));
+        r.garder_salon(salon("3", Some(&["8"])));
+        r.garder_salon(salon("4", None));
+        r.reprendre_les_webhooks(["1", "4"].map(str::to_owned).into_iter());
+        assert_eq!(
+            r.salons,
+            [
+                salon("1", Some(&[])),
+                salon("2", Some(&["5"])),
+                salon("3", Some(&["8"])),
+                salon("4", None),
+            ]
+        );
     }
 }

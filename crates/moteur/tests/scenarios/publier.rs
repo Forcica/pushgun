@@ -27,7 +27,8 @@ fn publier_trois_contents() {
     let b = Banc::installe();
     let discord = b.discord();
     let m = b.ouvrir();
-    m.regler_discord(Some(discord.adresse())).unwrap();
+    m.enregistrer_salon(tout_annoncer(discord.adresse()))
+        .unwrap();
     assert!(m.lire_reglages().discord_configure);
     b.ecrire(8, "models/anims/neuve.mdl", b"IDST neuve");
     m.verifier(None).unwrap();
@@ -100,7 +101,8 @@ fn un_echec_n_arrete_pas_les_autres() {
     let b = Banc::installe();
     let discord = b.discord();
     let m = b.ouvrir();
-    m.regler_discord(Some(discord.adresse())).unwrap();
+    m.enregistrer_salon(tout_annoncer(discord.adresse()))
+        .unwrap();
     b.ecrire(8, "models/anims/neuve.mdl", b"IDST neuve");
     m.verifier(None).unwrap();
     m.atelier()

@@ -273,6 +273,27 @@ export interface Reglages {
   joursSauvegarde: number
   langue: string | null
   chercheMaj: boolean
+  salons: Salon[]
+}
+
+export interface Salon {
+  id: string
+  nom: string
+  contents: Id[] | null
+  contributeurs: boolean
+}
+
+export interface SalonVoulu {
+  id: string | null
+  nom: string
+  url: string | null
+  contents: Id[] | null
+  contributeurs: boolean
+}
+
+export interface Destination {
+  nom: string
+  de: string | null
 }
 
 // ─── Mises à jour ────────────────────────────────────────────────────────────────────────────────

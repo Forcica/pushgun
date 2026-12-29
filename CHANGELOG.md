@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Discord: use one webhook for all your content packs, or different ones for the packs that you choose.
+- Discord: announce also when a contributor publishes. They have nothing to set up. The address travels encrypted, and only the contributors of the pack can open it.
+- The line above the Publish button says where the announcement goes.
+
 ## 0.6.1
 
 - You can always choose another folder for a content pack, even when the old one still holds other content packs.

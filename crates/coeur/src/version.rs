@@ -29,6 +29,8 @@ pub struct Metadonnees {
     pub date: u64,
     #[serde(rename = "h", default)]
     pub historique: Vec<Passage>,
+    #[serde(rename = "w", default, skip_serializing_if = "Option::is_none")]
+    pub partage: Option<Partage>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -47,6 +49,30 @@ pub struct Passage {
     pub modifies: u32,
     #[serde(rename = "d", default)]
     pub supprimes: u32,
+    #[serde(rename = "e", default, skip_serializing_if = "std::ops::Not::not")]
+    pub annoncee: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Partage {
+    #[serde(rename = "g", default, skip_serializing_if = "String::is_empty")]
+    pub gerant: String,
+    #[serde(rename = "n", default, skip_serializing_if = "String::is_empty")]
+    pub nom: String,
+    #[serde(rename = "i", default, skip_serializing_if = "String::is_empty")]
+    pub adresse: String,
+    #[serde(rename = "q", default)]
+    pub personnes: Vec<Personne>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Personne {
+    #[serde(rename = "p")]
+    pub steam_id: String,
+    #[serde(rename = "c")]
+    pub cle: String,
+    #[serde(rename = "x", default, skip_serializing_if = "Option::is_none")]
+    pub pli: Option<String>,
 }
 
 // ─── Marque ──────────────────────────────────────────────────────────────────────────────────────
@@ -154,6 +180,7 @@ impl Metadonnees {
             ajoutes,
             modifies,
             supprimes,
+            annoncee: false,
         }];
         if en_ligne.hors_outil && precedente > 0 {
             historique.push(passage_hors_outil(precedente, en_ligne.maj_le));
@@ -170,6 +197,7 @@ impl Metadonnees {
             auteur,
             date: publication.date,
             historique,
+            partage: None,
         }
     }
 }
@@ -184,6 +212,7 @@ fn passage_hors_outil(version: u32, date: u64) -> Passage {
         ajoutes: 0,
         modifies: 0,
         supprimes: 0,
+        annoncee: false,
     }
 }
 

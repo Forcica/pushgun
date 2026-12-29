@@ -8,6 +8,7 @@
   import type { Probleme } from '../../lib/probleme.svelte'
   import { t, taille } from '../../lib/textes'
   import AnciensGardes from './AnciensGardes.svelte'
+  import AnnoncePrevue from './AnnoncePrevue.svelte'
   import Remettre from './Remettre.svelte'
 
   let { c, liste, probleme }: { c: Ligne; liste: ListeDuContent; probleme: Probleme } = $props()
@@ -108,6 +109,7 @@
     maxlength="500"
     aria-label={t('agir.note')}
     placeholder={t('agir.note_vide')}></textarea>
+  <AnnoncePrevue {c} />
   <Bouton
     plein
     large

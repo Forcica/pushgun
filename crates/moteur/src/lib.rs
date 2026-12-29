@@ -25,6 +25,8 @@ mod lectures;
 mod liens;
 mod noms;
 mod page;
+mod partage;
+mod plis;
 mod publier;
 mod recevoir;
 mod reconnaitre;
@@ -58,6 +60,7 @@ pub use journal::Journal;
 use lectures::Lectures;
 pub use page::image_acceptee;
 use parking_lot::{Condvar, Mutex, RwLock, RwLockReadGuard};
+use partage::Secrets;
 pub use publier::maintenant;
 use publier::{Prepare, Suspens};
 use rayon::prelude::*;
@@ -145,6 +148,8 @@ pub struct Moteur {
     envoi: Mutex<()>,
     annonces: AtomicUsize,
     annonces_ratees: Mutex<HashMap<Cle, Vec<Annonce>>>,
+    annonces_vues: Mutex<BTreeMap<Id, u32>>,
+    secrets: Mutex<()>,
     fils: Mutex<Vec<JoinHandle<()>>>,
     fermeture: Annulation,
     lecture: bool,
@@ -172,12 +177,14 @@ impl Moteur {
             ""
         };
         journal.note(format!("start, version {}{mode}", options.version));
-        let reglages: ReglagesGardes = stockage::lire(&donnees.join("reglages.json"))?
+        let mut reglages: ReglagesGardes = stockage::lire(&donnees.join("reglages.json"))?
             .bon()
             .unwrap_or_default();
         let liens: Liens = stockage::lire(&donnees.join("liens.json"))?
             .bon()
             .unwrap_or_default();
+        let secrets = options.coffre.lire().map(|t| Secrets::lire(&t));
+        reglages.reprendre_les_webhooks(secrets.unwrap_or_default().webhooks.into_keys());
         let fiches = ouvrir_les_fiches(&donnees, &liens, &journal)?;
         let moteur = Arc::new(Moteur {
             nom: options.nom,
@@ -217,6 +224,8 @@ impl Moteur {
             envoi: Mutex::new(()),
             annonces: AtomicUsize::new(0),
             annonces_ratees: Mutex::default(),
+            annonces_vues: Mutex::new(annonces::lire_les_vues(&donnees)?),
+            secrets: Mutex::new(()),
             fils: Mutex::default(),
             fermeture: Annulation::nouvelle(),
             lecture: options.lecture,

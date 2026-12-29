@@ -61,7 +61,8 @@ Some actions always need your click, such as creating a pack or removing many fi
 ## What goes online
 
 - On the Workshop: your files, your note, and a short history of versions, which holds the Steam name and SteamID of the person who published.
-- On Discord: an announcement, only if you give a webhook address.
+- On Discord: an announcement, only if you give a webhook address, or if the person who manages the content pack shares theirs with contributors. The line above the Publish button says so.
+- With that sharing: an encrypted copy of the webhook address in the Workshop record of the pack, one per contributor. Only their Pushgun can open it. The record also holds their SteamID and a public key.
 - Nothing else. There is no Pushgun account and no usage statistics.
 
 To look for a new version, Pushgun reads one page on GitHub. GitHub sees your internet address, as for any page.

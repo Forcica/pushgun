@@ -93,8 +93,7 @@ impl Moteur {
     }
 
     pub fn lire_reglages(&self) -> Reglages {
-        let configure = self.coffre.lire().is_some();
-        self.reglages.lock().vus(configure)
+        self.reglages.lock().vus()
     }
 
     pub fn ecrire_reglages(&self, voulus: Reglages) -> Resultat<()> {

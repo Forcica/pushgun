@@ -127,13 +127,11 @@ impl Moteur {
         if let (Some(une), true) = (&annonce, self.file.derniere_du_lot(cle)) {
             let mut annonces = self.file.annonces_du_lot(cle);
             annonces.push(une.clone());
-            if let Some(url) = self.annonce_a_faire(&mut annonces) {
+            let annonces = self.annonces_a_faire(&annonces);
+            if !annonces.is_empty() {
                 self.file.changer(cle, |t| t.phase = Phase::Discord);
                 self.en_arriere_plan(move |m| {
-                    let refus = m.annoncer(&url, &annonces).err();
-                    if refus.is_some() {
-                        m.annonces_ratees.lock().insert(cle, annonces);
-                    }
+                    let refus = m.annoncer_les_miennes(cle, &annonces).err();
                     if let Some(lot) = m.file.clore(cle, phase, erreur.or(refus), annonce) {
                         m.raconter(&lot);
                     }
@@ -141,17 +139,17 @@ impl Moteur {
                 return;
             }
         }
-        if let Some(mut lot) = self.file.clore(cle, phase, erreur, annonce) {
+        if let Some(lot) = self.file.clore(cle, phase, erreur, annonce) {
             self.raconter(&lot);
             let publiee = lot
                 .finies
                 .iter()
                 .rfind(|t| t.phase == Phase::Fini && t.cle != cle)
                 .map(|t| t.cle);
-            if let (Some(publiee), Some(url)) = (publiee, self.annonce_a_faire(&mut lot.annonces)) {
+            let annonces = self.annonces_a_faire(&lot.annonces);
+            if let Some(publiee) = publiee.filter(|_| !annonces.is_empty()) {
                 self.en_arriere_plan(move |m| {
-                    if let Err(e) = m.annoncer(&url, &lot.annonces) {
-                        m.annonces_ratees.lock().insert(publiee, lot.annonces);
+                    if let Err(e) = m.annoncer_les_miennes(publiee, &annonces) {
                         m.file.avertir(publiee, e);
                     }
                 });

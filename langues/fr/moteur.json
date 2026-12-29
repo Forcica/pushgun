@@ -396,6 +396,10 @@
       "titre": "L'annonce Discord n'est pas partie",
       "detail": "Ton Content est bien en ligne."
     },
+    "trop_de_webhooks": {
+      "titre": "Tu as déjà dix webhooks",
+      "detail": "Retires-en un, ou ajoute tes Contents à un webhook qui existe."
+    },
     "discord_essai": {
       "titre": "L'essai n'est pas arrivé",
       "detail": "Discord ne répond pas. Vérifie ta connexion, puis réessaie."

@@ -67,6 +67,7 @@ export function fauxTauri(premier: boolean) {
     joursSauvegarde: 30,
     chercheMaj: true,
     langue: null,
+    salons: [],
   }
   const reponses: Record<string, unknown> = {
     lire_reglages: reglages,

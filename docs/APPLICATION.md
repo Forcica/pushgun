@@ -19,7 +19,8 @@
 | `reprise.rs` | Le démarrage : opérations coupées, comptes rendus de Steam, vieilles sauvegardes. |
 | `liens/`, `reconnaitre/`, `noms.rs`, `ancien_outil.rs` | Quel dossier va avec quel item. `reconnaitre/` applique les règles, sans disque ni Steam. |
 | `images.rs` | L'image de chaque item, gardée sur le PC. |
-| `discord.rs`, `secret.rs` | L'annonce, et l'adresse du webhook dans le gestionnaire d'identifiants. |
+| `discord.rs`, `secret.rs` | L'annonce, et les adresses des webhooks dans le gestionnaire d'identifiants. |
+| `partage.rs`, `plis.rs` | Le webhook d'un Content, et sa copie chiffrée pour les contributeurs. |
 | `distants.rs`, `page.rs` | Les Contents du compte sans dossier ici, et « télécharger dans » ; la page Workshop, lue ou changée. |
 | `vignettes.rs` | Les petites images des lignes, et le choix des quatre d'un Content. |
 | `apercus.rs`, `reglages.rs`, `stockage.rs`, `journal.rs`, `erreurs.rs` | Ce que dit leur nom. |
@@ -131,6 +132,20 @@ Un Content déjà lié ne change pas de dossier en silence : `enregistrer_liens`
 
 Un dossier qui contient d'autres Contents ne peut pas en devenir un : `enregistrer_liens` répond `dossier_commun`. Si un Content y est déjà lié, parce que le dossier était vide au départ, le téléchargement le range dans son propre sous-dossier.
 
+## Discord
+
+Un webhook sert à des Contents choisis, ou à tous ceux qui n'en ont pas d'autre. Un Content n'a qu'un webhook. Les adresses et la clé privée sont dans le gestionnaire d'identifiants (`{"c": clé, "w": {numéro: adresse}}` ; une ancienne valeur, une adresse seule, devient le webhook 1). Le reste est dans `reglages.json`.
+
+**Contributeurs** (`contributeurs: true`). La fiche écrite dans la page Workshop a une partie `w` : qui gère, une empreinte de l'adresse, et une ligne par personne avec sa clé publique et son pli. Le pli est l'adresse, fermée avec la clé publique de cette personne (`crypto_box`, « sealed box » : X25519, XSalsa20, Poly1305). La fiche est publique ; seule la clé privée, restée sur le PC de la personne, ouvre le pli.
+
+1. Un contributeur publie : il ajoute sa clé publique à la fiche.
+2. Une personne qui a l'adresse publie : elle ferme un pli pour chaque clé qui n'en a pas.
+3. Le contributeur publie de nouveau : il ouvre son pli et annonce lui-même. Le passage de l'historique porte `e` (annoncé).
+
+Avant l'étape 2, l'outil du gérant annonce à sa place, à la vérification suivante, chaque passage sans `e` (`annonces.json` garde la dernière version vue). Une adresse changée vide la liste des personnes : chacune est reconnue de nouveau à sa publication suivante. Case décochée : les plis partent à la publication suivante. Huit personnes au plus par Content.
+
+Limite connue : un contributeur peut lire l'adresse sur son propre PC. Il faut la changer quand on le retire.
+
 ## Reconnaître un dossier
 
 `reconnaitre/` compare des listes de chemins, sans lire le contenu des fichiers. Les seuils sont dans `docs/MOTEUR.md`. Au moindre doute : aucun lien. Un test y invente des comptes au hasard (jumeaux, Contents découpés ou réunis, versions absentes du PC) et échoue au premier lien faux ; `MONDES=1000000` en essaie plus. Reste un cas qu'aucune règle ne voit : une copie modifiée du Content d'un ami, rangée ici, alors que le tien a les mêmes fichiers et que le sien n'est pas dans ta liste. Le lien est proposé, puis la comparaison montre chaque différence avant tout envoi.
@@ -183,7 +198,7 @@ Ajouter une langue : son dossier, une ligne dans `FICHIERS`, et sa règle de plu
 | `mise_a_jour.json` | La version qui est en train d'être posée. Lu puis effacé à l'ouverture suivante, qui dit si c'est fait. |
 | `fenetre.json`, `verrou` | Place de la fenêtre ; une seule application par dossier. |
 
-Chaque fichier JSON a un numéro de format et s'écrit d'un coup : une coupure laisse l'ancien ou le nouveau, jamais un mélange. L'adresse Discord n'est dans aucun de ces fichiers : elle est dans le gestionnaire d'identifiants, sous `<identifier>/webhook-discord`.
+Chaque fichier JSON a un numéro de format et s'écrit d'un coup : une coupure laisse l'ancien ou le nouveau, jamais un mélange. Les adresses Discord ne sont dans aucun de ces fichiers : elles sont dans le gestionnaire d'identifiants, sous `<identifier>/webhook-discord`.
 
 Les copies des fichiers remplacés ou supprimés sont à part, dans `%LOCALAPPDATA%\<nom de l'outil> Backups\`, gardées 30 jours par défaut. Le désinstalleur propose d'effacer les réglages : il ne touche ni à ce dossier, ni à un Content que l'utilisateur aurait rangé dans les données. Pour libérer la place, l'effacer à la main.
 

@@ -48,11 +48,75 @@ test.describe('les réglages', () => {
       })
   })
 
-  test('l’adresse du webhook s’explique', async ({ e }) => {
+  test('un premier webhook sert à tous les Contents', async ({ e }) => {
     await e.ouvrir('jour')
     await e.bouton('gauche.reglages').click()
-    await e.dansLaBoite('reglages.discord_aide').click()
+    await e.dansLaBoite('discord.ajouter').click()
+    await e.dansLaBoite('discord.aide').click()
     await expect.poll(() => e.appels('ouvrirAideDiscord')).toHaveLength(1)
+    const enregistrer = e.dansLaBoite('discord.enregistrer')
+    await expect(enregistrer).toBeDisabled()
+    const adresse = e.boite.getByLabel(e.dit('discord.adresse'))
+    await adresse.fill('https://exemple.fr/1')
+    await enregistrer.click()
+    await expect(e.boite.getByRole('alert')).toBeVisible()
+    await adresse.fill('https://discord.com/api/webhooks/1/a')
+    await enregistrer.click()
+    await expect(e.boite.getByText('Webhook 1')).toBeVisible()
+    await expect(e.boite.getByText('tous les Contents')).toBeVisible()
+    await expect(e.boite.getByLabel(e.dit('reglages.discord_actif'))).toBeChecked()
+    expect((await e.appels('enregistrerSalon')).at(-1)?.[0]).toEqual({
+      id: null,
+      nom: '',
+      url: 'https://discord.com/api/webhooks/1/a',
+      contents: null,
+      contributeurs: false,
+    })
+    await e.page.keyboard.press('Escape')
+    await e.content('Armes').click()
+    await expect(e.page.getByText(e.dit('agir.annonce'))).toBeVisible()
+  })
+
+  test('un webhook pour certains Contents, et pour les contributeurs', async ({ e }) => {
+    await e.ouvrir('discord')
+    await e.bouton('gauche.reglages').click()
+    await e.dansLaBoite('discord.ajouter').click()
+    const enregistrer = e.dansLaBoite('discord.enregistrer')
+    await e.boite.getByLabel(e.dit('discord.nom')).fill('Armurerie')
+    await e.boite
+      .getByLabel(e.dit('discord.adresse'))
+      .fill('https://discord.com/api/webhooks/1/a')
+    await expect(e.boite.getByText('Aujourd\'hui : Cartes')).toBeVisible()
+    await expect(enregistrer).toBeDisabled()
+    await e.boite.getByRole('checkbox', { name: 'Armes' }).check()
+    await e.boite.getByRole('checkbox', { name: /^Map rp_harbor/ }).check()
+    await e.boite.getByLabel(e.dit('discord.contributeurs')).check()
+    await enregistrer.click()
+    await expect(e.boite.getByText('2 Contents')).toBeVisible()
+    await expect(e.boite.getByText('aucun Content')).toBeVisible()
+    expect((await e.appel('enregistrerSalon'))[0]).toMatchObject({
+      nom: 'Armurerie',
+      contributeurs: true,
+    })
+
+    await e.dansLaBoite('discord.modifier_nom', { nom: 'Cartes' }).click()
+    await e.dansLaBoite('discord.essai').click()
+    await expect(e.dansLaBoite('discord.essai_parti')).toBeVisible()
+    await e.dansLaBoite('discord.retirer').click()
+    await expect(e.dansLaBoite('discord.ajouter')).toBeVisible()
+    await expect(e.boite.getByText('Cartes')).toHaveCount(0)
+    await e.page.keyboard.press('Escape')
+    await e.content('Armes').click()
+    const phrase = e.dit('agir.annonce_salon', { nom: 'Armurerie' })
+    await expect(e.page.getByText(phrase)).toBeVisible()
+  })
+
+  test('le webhook d’un autre se voit avant de publier', async ({ e }) => {
+    await e.ouvrir('discord-recu')
+    await e.content('Armes').click()
+    await expect(e.page.getByText(e.dit('agir.annonce_de', { nom: 'Léo' }))).toBeVisible()
+    await e.principal.click()
+    expect((await e.appel('publier'))[0]).toEqual([expect.objectContaining({ discord: true })])
   })
 
   test('un dossier ignoré se remet', async ({ e }) => {

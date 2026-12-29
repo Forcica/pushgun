@@ -10,6 +10,7 @@ import type {
   Creation,
   DemandeEnvoi,
   Demarrage,
+  Destination,
   Doublons,
   Fiche,
   Id,
@@ -20,6 +21,7 @@ import type {
   Niveau,
   Rapport,
   Reglages,
+  SalonVoulu,
   Steam,
   Tache,
   Version,
@@ -31,8 +33,10 @@ export interface Moteur {
   demarrage(): Promise<Demarrage>
   lireReglages(): Promise<Reglages>
   ecrireReglages(reglages: Reglages): Promise<void>
-  reglerDiscord(url: string | null): Promise<void>
-  testerDiscord(): Promise<void>
+  enregistrerSalon(salon: SalonVoulu): Promise<void>
+  retirerSalon(id: string): Promise<void>
+  testerSalon(id: string): Promise<void>
+  annoncePrevue(id: Id): Promise<Destination | null>
 
   proposerLiens(dossiers: string[], lien: string | null): Promise<LienPropose[]>
   demanderImages(ids: Id[]): Promise<void>

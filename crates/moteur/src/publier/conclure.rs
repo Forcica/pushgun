@@ -122,12 +122,14 @@ impl Moteur {
             if let Some(ancien) = ancien.filter(|t| *t != suspens.travail) {
                 self.effacer_travail(&ancien);
             }
+            let proprietaire = etat.proprietaire();
             etat.garde.en_ligne = Some(EnLigneConnu {
                 maj_le,
                 taille: suspens.taille,
                 titre: suspens.titre.clone(),
                 metadonnees: Some(suspens.metadonnees.clone()),
                 introuvable: false,
+                proprietaire,
             });
             let composition = Composition {
                 partent: suspens.partent.clone(),

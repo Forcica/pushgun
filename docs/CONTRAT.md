@@ -131,6 +131,20 @@ interface Reglages {
   discordActif: boolean; discordConfigure: boolean; exclureInutiles: boolean; joursSauvegarde: number
   langue: string | null                // « en », « fr »… ; null = Demarrage.langueSysteme
   chercheMaj: boolean                  // « Chercher les mises à jour à l'ouverture » ; true par défaut
+  salons: Salon[]                      // les webhooks Discord, sans leur adresse ; `ecrire_reglages` ne les change pas
+}
+interface Salon {
+  id: string; nom: string
+  contents: Id[] | null                // null = tous ceux qui n'ont pas d'autre webhook
+  contributeurs: boolean               // annoncer aussi quand un contributeur publie
+}
+interface SalonVoulu extends Salon {
+  id: string | null                    // null = un nouveau
+  url: string | null                   // null = garder l'adresse enregistrée
+}
+interface Destination {
+  nom: string                          // le nom du webhook, ou ''
+  de: string | null                    // le gérant, si l'adresse vient de lui
 }
 interface LienPropose {
   dossier: string | null               // chemin entier ; null = item sans dossier connu
@@ -172,7 +186,7 @@ interface Apercu {
 ```
 
 ## Commandes Tauri
-`demarrage()` `lire_reglages()` `ecrire_reglages(reglages)` `regler_discord(url|null)` `tester_discord()`
+`demarrage()` `lire_reglages()` `ecrire_reglages(reglages)` `enregistrer_salon(salon)` `retirer_salon(id)` `tester_salon(id)` `annonce_prevue(id)`
 `proposer_liens(dossiers, lien|null)` `demander_images(ids)` `enregistrer_liens(liens)` `retirer_lien(id)` `creer_content(creation)`
 `lister_contents()` `verifier(ids|null)` `changements(id)` `controler(id, chemins|null)` `apercu(id, chemin, cote)` `apercu_image(chemin): string` `vignettes(id, cote, chemins): (string|null)[]`
 `comparer(ids)` `cocher(id, chemins, coche)` `publier(demandes)` `recuperer(ids)` `resoudre(id, choix: {chemin, garder:'mien'|'leur'}[])`
@@ -278,7 +292,7 @@ Les phrases sont dans `langues/<langue>/moteur.json` : `erreur.<code>.titre` et 
 | `fiche_incertaine` : la fiche a peut-être changé | | reessayer |
 | `image_refusee`, `image_refusee_steam` | | aucune |
 | **Discord** | | |
-| `discord_refus`, `discord_echec`, `discord_essai` | | aucune |
+| `discord_refus`, `discord_echec`, `discord_essai`, `trop_de_webhooks` | | aucune |
 | **L'outil** | | |
 | `mode_lecture`, `deja_ouvert`, `outil_ancien`, `outil_ancien_reglages`, `annule` | | aucune |
 | `ancien_outil_ouvert`, `ancien_outil_envoie`, `demenagement_rate` | `nom`, `outil` | aucune |

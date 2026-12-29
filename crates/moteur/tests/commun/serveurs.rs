@@ -8,6 +8,7 @@ use std::time::Duration;
 pub struct FauxDiscord {
     pub(super) prefixe: String,
     messages: Arc<Mutex<Vec<serde_json::Value>>>,
+    chemins: Arc<Mutex<Vec<String>>>,
     reponses: Arc<Mutex<VecDeque<u16>>>,
 }
 
@@ -17,22 +18,33 @@ impl FauxDiscord {
         let prefixe = format!("http://{}/", ecoute.local_addr().unwrap());
         let messages: Arc<Mutex<Vec<serde_json::Value>>> = Arc::default();
         let reponses: Arc<Mutex<VecDeque<u16>>> = Arc::default();
+        let chemins: Arc<Mutex<Vec<String>>> = Arc::default();
         let (recus, codes) = (messages.clone(), reponses.clone());
+        let vus = chemins.clone();
         std::thread::spawn(move || {
             for client in ecoute.incoming().flatten() {
                 let code = codes.lock().unwrap().pop_front().unwrap_or(200);
-                servir(client, code, &recus);
+                servir(client, code, &recus, &vus);
             }
         });
         FauxDiscord {
             prefixe,
             messages,
+            chemins,
             reponses,
         }
     }
 
     pub fn adresse(&self) -> String {
         format!("{}api/webhooks/1/{JETON}", self.prefixe)
+    }
+    #[allow(dead_code)]
+    pub fn prefixe(&self) -> &str {
+        &self.prefixe
+    }
+    #[allow(dead_code)]
+    pub fn chemins(&self) -> Vec<String> {
+        self.chemins.lock().unwrap().clone()
     }
     pub fn messages(&self) -> Vec<serde_json::Value> {
         self.messages.lock().unwrap().clone()
@@ -42,7 +54,12 @@ impl FauxDiscord {
     }
 }
 
-fn servir(mut client: TcpStream, code: u16, recus: &Mutex<Vec<serde_json::Value>>) -> Option<()> {
+fn servir(
+    mut client: TcpStream,
+    code: u16,
+    recus: &Mutex<Vec<serde_json::Value>>,
+    chemins: &Mutex<Vec<String>>,
+) -> Option<()> {
     client
         .set_read_timeout(Some(Duration::from_secs(5)))
         .unwrap();
@@ -63,6 +80,8 @@ fn servir(mut client: TcpStream, code: u16, recus: &Mutex<Vec<serde_json::Value>
                 .ok()
         })?;
         if corps.len() >= taille {
+            let demande = entete.split_whitespace().nth(1)?;
+            chemins.lock().unwrap().push(demande.to_owned());
             break corps.to_owned();
         }
     };

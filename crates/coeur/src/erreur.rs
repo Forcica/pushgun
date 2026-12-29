@@ -131,6 +131,7 @@ pub const CODES: &[(&str, &[&str], Action)] = &[
     // ─── Discord ─────────────────────────────────────────────────────────────────────────────────
     ("discord_refus", &[], Action::Aucune),
     ("discord_echec", &[], Action::Aucune),
+    ("trop_de_webhooks", &[], Action::Aucune),
     ("discord_essai", &[], Action::Aucune),
 
     // ─── Outil ───────────────────────────────────────────────────────────────────────────────────
