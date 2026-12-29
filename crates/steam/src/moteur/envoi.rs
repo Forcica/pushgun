@@ -193,7 +193,7 @@ impl Moteur {
                 Ok(Ok(_)) => return Err(silence().incertaine(true)),
                 Ok(Err(e)) => {
                     let doute = e.incertain || e.code == Code::SteamFerme;
-                    return Err(e.incertaine(doute));
+                    return Err(self.avec_la_raison(e, id).incertaine(doute));
                 }
                 Err(RecvTimeoutError::Disconnected) => {
                     return Err(ErreurSteam::steam_ferme().incertaine(true))
@@ -236,6 +236,23 @@ impl Moteur {
                     .map(|(_, attend)| (Instant::now(), attend));
             }
         }
+    }
+
+    fn avec_la_raison(&self, erreur: ErreurSteam, id: Id) -> ErreurSteam {
+        if erreur.numero.is_none() || erreur.technique.is_some() {
+            return erreur;
+        }
+        for essai in 0..3 {
+            if essai > 0 {
+                std::thread::sleep(self.delais.pas_suivi);
+            }
+            match self.executer(move |fil| Ok(fil.pilote.raison_du_refus(id))) {
+                Ok(Some(raison)) => return erreur.selon_la_raison(raison),
+                Ok(None) => {}
+                Err(_) => break,
+            }
+        }
+        erreur
     }
 
     // ─── Relecture ───────────────────────────────────────────────────────────────────────────────

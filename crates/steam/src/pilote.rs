@@ -109,4 +109,5 @@ pub(crate) trait Pilote: Send {
     fn telecharger(&mut self, id: Id) -> bool;
     fn envoyer(&mut self, colis: &Colis) -> Resultat<(Appel, Poignee)>;
     fn avancement_envoi(&self, poignee: Poignee) -> AvancementEnvoi;
+    fn raison_du_refus(&self, id: Id) -> Option<String>;
 }

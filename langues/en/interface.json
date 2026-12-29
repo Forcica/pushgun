@@ -187,7 +187,7 @@
     "lire_en_ligne": "The online version has to be read first.",
     "lire_en_ligne_taille": "The online version has to be read first. {taille} to download.",
     "pas_ton_content": "Your account is not allowed to publish this content pack. Ask its owner to add you as a contributor.",
-    "dossier_vide": "There is nothing in {dossier}.",
+    "dossier_vide": "There are no files of this content pack in {dossier}.",
     "dossier_absent": "{dossier} no longer exists. It was moved or renamed.",
     "plus_dans_dossier": "{n, plural, one {# file is no longer in your folder. Tick it to remove it from the Workshop.} other {# files are no longer in your folder. Tick them to remove them from the Workshop.}}",
     "plus_publies": "{n, plural, one {# online file is excluded by addon.json. Tick it to remove it from the Workshop.} other {# online files are no longer in your folder, or are excluded by addon.json. Tick them to remove them from the Workshop.}}",

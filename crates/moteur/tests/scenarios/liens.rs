@@ -16,6 +16,8 @@ tests! {
     lien_vers_le_mauvais_content
     lien_douteux_refait
     content_deja_lie_ailleurs
+    quitter_le_dossier_commun
+    telecharger_dans_le_dossier_commun
     dossier_ignore_puis_remis
 }
 
@@ -430,6 +432,77 @@ fn lien_douteux_refait() {
     assert!(!ligne(&b, &m).ignore);
     m.enregistrer_liens(vec![b.lien(1)]).unwrap();
     assert_eq!(suivis(&m), 2);
+    m.fermer();
+}
+
+fn sept_sur_le_dossier_commun(b: &Banc) -> (Arc<moteur::Moteur>, std::path::PathBuf) {
+    let commun = b.racine_du_banc().join("Commun");
+    fs::create_dir_all(&commun).unwrap();
+    let m = b.ouvrir();
+    let mut reglages = m.lire_reglages();
+    reglages.dossiers = vec![commun.display().to_string()];
+    m.ecrire_reglages(reglages).unwrap();
+    let sept = coeur::types::LienPropose {
+        dossier: Some(commun.display().to_string()),
+        ..b.lien(7)
+    };
+    m.enregistrer_liens(vec![sept]).unwrap();
+    assert_eq!(b.content(&m, 7).etat, Etat::DossierVide);
+    let deux = commun.join("Deux").display().to_string();
+    m.telecharger_dans(&b.id(2), &deux).unwrap();
+    assert_eq!(b.attendre(&m).pop().unwrap().phase, Phase::Fini);
+    m.verifier(None).unwrap();
+    b.attendre_tout(&m);
+    assert_eq!(b.content(&m, 7).etat, Etat::DossierVide);
+    assert_eq!(m.dossier(&b.id(7)).unwrap(), commun);
+    (m, commun)
+}
+
+fn quitter_le_dossier_commun() {
+    let b = Banc::neuf();
+    let (m, commun) = sept_sur_le_dossier_commun(&b);
+    let choisi = commun.join("Sept, fait à la main");
+    fs::create_dir_all(&choisi).unwrap();
+    let vers = |dossier: &Path| coeur::types::LienPropose {
+        dossier: Some(dossier.display().to_string()),
+        ..b.lien(7)
+    };
+    let huit = coeur::types::LienPropose {
+        dossier: Some(commun.display().to_string()),
+        ..b.lien(8)
+    };
+    m.enregistrer_liens(vec![vers(&choisi)]).unwrap();
+    assert_eq!(m.dossier(&b.id(7)).unwrap(), choisi);
+    for lien in [vers(&commun), huit] {
+        let refus = m.enregistrer_liens(vec![lien]).unwrap_err();
+        assert_eq!(refus.code, "dossier_commun");
+    }
+    assert_eq!(m.dossier(&b.id(7)).unwrap(), choisi);
+    m.recuperer(vec![b.id(7)]).unwrap();
+    assert_eq!(b.attendre(&m).pop().unwrap().phase, Phase::Fini);
+    let recus: BTreeSet<String> = photo_brute(&choisi).into_keys().collect();
+    assert_eq!(recus, b.chemins_en_ligne(7));
+    m.fermer();
+}
+
+fn telecharger_dans_le_dossier_commun() {
+    let b = Banc::neuf();
+    let (m, commun) = sept_sur_le_dossier_commun(&b);
+    m.recuperer(vec![b.id(7)]).unwrap();
+    assert_eq!(b.attendre(&m).pop().unwrap().phase, Phase::Fini);
+    let sept = b.content(&m, 7);
+    let neuf = commun.join(&b.item(7).titre);
+    assert_eq!(
+        (sept.etat, sept.dossier.as_deref().map(Path::new)),
+        (Etat::AJour, Some(neuf.as_path()))
+    );
+    let recus: BTreeSet<String> = photo_brute(&neuf).into_keys().collect();
+    assert_eq!(recus, b.chemins_en_ligne(7));
+    let range: BTreeSet<String> = fs::read_dir(&commun)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(range, BTreeSet::from(["Deux".into(), b.item(7).titre]));
     m.fermer();
 }
 

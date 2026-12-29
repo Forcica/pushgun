@@ -1,8 +1,9 @@
 mod lecture;
 mod sdk;
 
+use crate::journal::lire_la_raison;
 use crate::pilote::*;
-use crate::sonde::Sonde;
+use crate::sonde::{dossier_de_steam, Sonde};
 use crate::types::{Visibilite, APP_GMOD};
 use crate::{Cas, Code, ErreurSteam, Id, Resultat};
 use sdk::{
@@ -468,6 +469,10 @@ impl Pilote for PiloteReel {
         verifier(appel != sys::k_uAPICallInvalid, "envoi")?;
         self.attendus.insert(appel, Attendu::Envoi);
         Ok((appel, poignee))
+    }
+
+    fn raison_du_refus(&self, id: Id) -> Option<String> {
+        lire_la_raison(&dossier_de_steam()?, id)
     }
 
     fn avancement_envoi(&self, poignee: Poignee) -> AvancementEnvoi {

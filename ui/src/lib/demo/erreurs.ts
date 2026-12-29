@@ -21,6 +21,7 @@ export const PANNES = {
     erreur('plus_recent_auteur', 'recuperer', { auteur, version }),
   lienDouteux: (nom: string, titre: string) =>
     erreur('lien_douteux', 'choisir_dossier', { communs: 3, total: 2023, nom, titre }),
+  lienPris: (nom: string) => erreur('lien_deja_pris', 'aucune', { nom }),
   dossierPris: (nom: string) => erreur('dossier_deja_pris', 'aucune', { nom }),
   discordEchec: () => erreur('discord_echec', 'aucune'),
   discordRefus: () => erreur('discord_refus', 'aucune'),

@@ -8,19 +8,28 @@ pub(crate) enum Sonde {
 }
 
 #[cfg(windows)]
-pub(crate) use windows::regarder;
+pub(crate) use windows::{dossier_de_steam, regarder};
 
 #[cfg(not(windows))]
 pub(crate) fn regarder() -> Sonde {
     Sonde::Inconnue
 }
 
+#[cfg(not(windows))]
+pub(crate) fn dossier_de_steam() -> Option<std::path::PathBuf> {
+    None
+}
+
 #[cfg(windows)]
 mod windows {
     use super::Sonde;
+    use std::ffi::OsString;
+    use std::os::windows::ffi::OsStringExt;
+    use std::path::PathBuf;
 
     const UTILISATEUR: isize = 0x8000_0001_u32 as i32 as isize;
     const NOMBRE: u32 = 0x10;
+    const TEXTE: u32 = 0x02;
     const ABSENT: i32 = 2;
     const ACCES_REFUSE: u32 = 5;
     const QUESTION_LIMITEE: u32 = 0x1000;
@@ -76,6 +85,27 @@ mod windows {
         }
     }
 
+    pub(crate) fn dossier_de_steam() -> Option<PathBuf> {
+        let large = |t: &str| t.encode_utf16().chain([0]).collect::<Vec<u16>>();
+        let cle = large(r"Software\Valve\Steam");
+        let valeur = large("SteamPath");
+        let mut donnee = [0u16; 1024];
+        let mut taille = size_of_val(&donnee) as u32;
+        let resultat = unsafe {
+            RegGetValueW(
+                UTILISATEUR,
+                cle.as_ptr(),
+                valeur.as_ptr(),
+                TEXTE,
+                std::ptr::null_mut(),
+                donnee.as_mut_ptr().cast(),
+                &mut taille,
+            )
+        };
+        let lu = donnee.split(|lettre| *lettre == 0).next()?;
+        (resultat == 0 && !lu.is_empty()).then(|| PathBuf::from(OsString::from_wide(lu)))
+    }
+
     fn est_steam(pid: u32) -> bool {
         unsafe {
             let processus = OpenProcess(QUESTION_LIMITEE, 0, pid);
@@ -105,6 +135,24 @@ mod windows {
             Ok(None | Some(0)) => Sonde::SansCompte,
             Ok(Some(compte)) => Sonde::Compte(compte),
             Err(()) => Sonde::Inconnue,
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        #[test]
+        fn le_dossier_de_steam_est_celui_du_registre() {
+            let dit = std::process::Command::new("reg")
+                .args(["query", r"HKCU\Software\Valve\Steam", "/v", "SteamPath"])
+                .output()
+                .map(|sortie| String::from_utf8_lossy(&sortie.stdout).into_owned())
+                .unwrap_or_default();
+            let attendu = dit
+                .lines()
+                .find_map(|ligne| ligne.split_once("REG_SZ"))
+                .map(|(_, chemin)| chemin.trim().to_owned());
+            let lu = super::dossier_de_steam().map(|d| d.display().to_string());
+            assert_eq!(lu, attendu);
         }
     }
 }

@@ -114,7 +114,7 @@ fn un_echec_n_arrete_pas_les_autres() {
     assert_eq!(erreur.code, "steam_acces");
     assert_eq!(erreur.valeurs["nom"], "Animations".into());
     let huit = b.content(&m, 8);
-    assert!(!huit.peut_publier && huit.etat == Etat::APublier);
+    assert!(huit.peut_publier && huit.etat == Etat::APublier);
     let messages = discord.messages();
     assert_eq!(messages.len(), 1);
     assert!(messages[0].to_string().contains("### 2 Contents en ligne"));
@@ -128,7 +128,7 @@ fn un_echec_n_arrete_pas_les_autres() {
     );
     m.fermer();
     let m = b.ouvrir();
-    assert!(!b.content(&m, 8).peut_publier);
+    assert!(b.content(&m, 8).peut_publier, "Réessayer reste possible");
     m.fermer();
 }
 

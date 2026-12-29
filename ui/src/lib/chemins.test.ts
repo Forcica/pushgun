@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { estDans, nomCourt, nomDuDossier, nomPourWindows, titrePermis } from './chemins'
+import { estDans, memeDossier, nomCourt, nomDuDossier, nomPourWindows, titrePermis } from './chemins'
 
 describe('chemins', () => {
   it('nomDuDossier', () => {
     expect(nomDuDossier('D:\\contents\\Armes\\')).toBe('Armes')
     expect(nomDuDossier('D:/contents/Armes')).toBe('Armes')
   })
+  it('memeDossier', () => {
+    expect(memeDossier('D:\\Contents\\', 'd:/contents')).toBe(true)
+    expect(memeDossier('D:\\contents', 'D:\\contents\\armes')).toBe(false)
+  })
+
   it('estDans', () => {
     expect(estDans('D:\\Contents', 'd:/contents/armes')).toBe(true)
     expect(estDans('D:\\contents', 'D:\\contents')).toBe(true)

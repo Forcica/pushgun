@@ -12,7 +12,7 @@ use coeur::Suivi;
 use parking_lot::Mutex;
 use std::sync::Arc;
 use std::time::Instant;
-use steam::{publier_avec_reprises, Atelier, Code, Envoi, ErreurSteam, Etape, PhaseSteam};
+use steam::{publier_avec_reprises, Atelier, Code, Droit, Envoi, ErreurSteam, Etape, PhaseSteam};
 
 #[derive(Default)]
 pub(crate) struct Mesure {
@@ -243,6 +243,9 @@ impl Moteur {
             return;
         };
         let droit = self.atelier.droit(fiche.item).ok();
+        if droit.is_some_and(Droit::permet_de_publier) {
+            return;
+        }
         fiche
             .etat
             .lock()

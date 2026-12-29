@@ -62,6 +62,31 @@ test.describe('télécharger', () => {
     await expect(e.content('cuisine')).toHaveAccessibleName(/À jour/)
   })
 
+  test('un dossier vide se change, même si l’ancien est toujours là', async ({ e }) => {
+    await e.ouvrir('etats')
+    await e.aller('Salon')
+    await e.choisira('E:\\contents\\salon neuf')
+    await e.bouton('agir.choisir_dossier').click()
+    await expect(e.titre).toHaveText('salon neuf')
+    const [liens] = (await e.appel('enregistrerLiens')) as [
+      { dossier: string; id: string | null }[],
+    ]
+    expect(liens.map((l) => l.id === null)).toEqual([true, false])
+    expect(liens[0]!.dossier).not.toBe(liens[1]!.dossier)
+    expect(liens[1]!.dossier).toBe('E:\\contents\\salon neuf')
+  })
+
+  test('parmi plusieurs dossiers, l’outil prend celui de ce Content', async ({ e }) => {
+    await e.ouvrir('jour')
+    await e.aller('Ancienne map')
+    await e.choisira('D:\\autres')
+    await e.bouton('agir.deja_son_dossier').click()
+    await expect.poll(async () => (await e.appels('enregistrerLiens')).length).toBe(1)
+    const [liens] = (await e.appel('enregistrerLiens')) as [{ dossier: string; id: string }[]]
+    expect(liens).toHaveLength(1)
+    expect(liens[0]!.dossier).toMatch(/^D:\\autres\\/)
+  })
+
   test('jamais comparé : l’outil lit d’abord la version en ligne', async ({ e }) => {
     await e.ouvrir('etats')
     await e.aller('Lampes')

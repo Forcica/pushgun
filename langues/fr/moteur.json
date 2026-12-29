@@ -24,6 +24,10 @@
       "titre": "Il n'y a pas de Content dans ce dossier",
       "detail": "Un Content contient un dossier materials, models, sound, maps, particles ou resource. Choisis-le, ou choisis le dossier qui contient tes Contents."
     },
+    "dossier_commun": {
+      "titre": "Ce dossier contient d'autres Contents",
+      "detail": "Ouvre-le, puis choisis le dossier de ce Content."
+    },
     "dossier_occupe": {
       "titre": "Ce dossier n'est pas vide",
       "detail": "Choisis un dossier vide, ou un autre nom."
@@ -294,7 +298,7 @@
     },
     "steam_acces": {
       "titre": "Steam refuse l'accès à « {nom} »",
-      "detail": "Ton compte n'a pas le droit de publier ce Content. Demande à son propriétaire de t'ajouter comme contributeur."
+      "detail": "Ton compte n'a pas le droit de publier ce Content. Demande à son propriétaire de t'ajouter comme contributeur. Déjà ajouté ? Accepte l'invitation sur sa page Workshop."
     },
     "steam_acces_lecture": {
       "titre": "Steam refuse l'accès à « {nom} »",

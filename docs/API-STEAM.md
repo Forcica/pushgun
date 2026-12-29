@@ -79,7 +79,7 @@ Bloquants, à faire depuis un fil de travail. Seuls `etat` et `derniere_erreur` 
 | `steam_compte` | 17, 26, 43, 45, 69, 73, 82, 83, 105, 112, 114, 116, 118, 123 | 1 |
 | `steam_conditions` | aucun, c'est un drapeau du résultat | 1 |
 | `steam_lecture` | 53, ou 9 si l'item existe toujours | 2 |
-| `steam_refus` | 2 et tous les autres, avec le numéro | 2 |
+| `steam_refus` | 2 et tous les autres, avec le numéro. La raison est lue dans `logs/workshop_log.txt` de Steam ; « Access Denied » devient `steam_acces` | 2 |
 
 Aussi : `disque_plein` (54), `fichier_ouvert`, `fichier_protege`, `trop_gros`, `telechargement_abime`, `plus_recent`, `envoi_croise`, `lien_invalide`, `inattendu`. `image_refusee` (JPG, PNG ou GIF de moins de 1 Mo) et `annule`. Le code montré à l'utilisateur est plus précis : voir `phrase()` et le contrat.
 
@@ -92,7 +92,7 @@ Correspondances vérifiées dans `steamclientpublic.h`. Trois nuances : 17 y dé
 
 **GMod ouvert en même temps.** Aucune source officielle ne l'interdit ni ne le garantit. Les fins de téléchargement vont à tous les programmes de l'app 4000 : l'outil vérifie donc toujours la date. Risque non vérifié : Steam pourrait échouer à remplacer un `.gma` que le jeu a ouvert.
 
-**Contributeur : peut-il publier ?** Témoignage de juillet 2020 pour GMod : oui, avec l'outil officiel ([groupe Crowbar](https://steamcommunity.com/groups/CrowbarTool/discussions/1/2573194192023244832/)). D'autres jeux ne le permettent pas. L'API n'a aucune question « ai-je le droit ? » (`isteamugc.h`). Depuis fin 2020, la liste des items d'un compte contient ceux où il est contributeur ([forum Klei](https://forums.kleientertainment.com/forums/topic/124769-uploader-fail-steam-api-change/)), parfois sans détails s'ils sont cachés. C'est ce que lit `droit()`. Sur `inconnu`, prévenir sans bloquer, puis retenir un refus 15. Un envoi des seules métadonnées trancherait en quelques secondes, mais c'est une vraie écriture, qui pourrait changer la date de l'item : non fait. La doc de Valve ne décrit 15 que pour un compte sans le jeu.
+**Contributeur : peut-il publier ?** Oui, constaté pour GMod : un contributeur accepté publie avec cet outil. Un compte qui n'est pas contributeur reçoit le résultat 2, pas 15, et seul le journal de Steam dit « Access Denied ». Témoignage de juillet 2020 pour GMod : oui, avec l'outil officiel ([groupe Crowbar](https://steamcommunity.com/groups/CrowbarTool/discussions/1/2573194192023244832/)). D'autres jeux ne le permettent pas. L'API n'a aucune question « ai-je le droit ? » (`isteamugc.h`). Depuis fin 2020, la liste des items d'un compte contient ceux où il est contributeur ([forum Klei](https://forums.kleientertainment.com/forums/topic/124769-uploader-fail-steam-api-change/)), parfois sans détails s'ils sont cachés. C'est ce que lit `droit()`. Sur `inconnu`, prévenir sans bloquer, puis retenir un refus 15. Un envoi des seules métadonnées trancherait en quelques secondes, mais c'est une vraie écriture, qui pourrait changer la date de l'item : non fait. La doc de Valve ne décrit 15 que pour un compte sans le jeu.
 
 **Deux envois à la fois.** Rien trouvé dans la documentation ni les en-têtes. L'outil l'interdit (`steam_verrou`), même si un envoi sans réponse tourne encore dans Steam.
 

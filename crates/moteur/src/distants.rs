@@ -147,7 +147,7 @@ impl Moteur {
         demande
     }
 
-    fn preparer_dossier(self: &Arc<Self>, id: &str, dossier: &str) -> Resultat<()> {
+    pub(crate) fn preparer_dossier(self: &Arc<Self>, id: &str, dossier: &str) -> Resultat<()> {
         let item = id.parse().map_err(|_| erreurs::lien_invalide())?;
         let dossier = noms::chemin_absolu(dossier)?;
         if !est_vide_ou_absent(&dossier) {

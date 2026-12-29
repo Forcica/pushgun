@@ -2,6 +2,7 @@ mod atelier;
 pub mod demo;
 mod erreur;
 mod fichiers;
+mod journal;
 mod lien;
 mod masque;
 mod moteur;

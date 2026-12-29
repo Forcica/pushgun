@@ -187,7 +187,7 @@
     "lire_en_ligne": "L'outil doit d'abord lire la version en ligne.",
     "lire_en_ligne_taille": "L'outil doit d'abord lire la version en ligne. {taille} à télécharger.",
     "pas_ton_content": "Ton compte n'a pas le droit de publier ce Content. Demande à son propriétaire de t'ajouter comme contributeur.",
-    "dossier_vide": "Il n'y a rien dans {dossier}.",
+    "dossier_vide": "Il n'y a aucun fichier de ce Content dans {dossier}.",
     "dossier_absent": "{dossier} n'existe plus. Il a été déplacé ou renommé.",
     "plus_dans_dossier": "{n, plural, one {# fichier n'est plus dans ton dossier. Coche-le pour le retirer du Workshop.} other {# fichiers ne sont plus dans ton dossier. Coche-les pour les retirer du Workshop.}}",
     "plus_publies": "{n, plural, one {# fichier en ligne est exclu par addon.json. Coche-le pour le retirer du Workshop.} other {# fichiers en ligne ne sont plus dans ton dossier, ou sont exclus par addon.json. Coche-les pour les retirer du Workshop.}}",

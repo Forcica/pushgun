@@ -203,12 +203,11 @@ impl Moteur {
         let Some(compte) = self.atelier.etat().steam_id.map(|id| id.to_string()) else {
             return;
         };
-        let Some(avant) = fiche.etat.lock().garde.refus.get(&compte).cloned() else {
+        if !fiche.etat.lock().garde.refus.contains_key(&compte) {
             return;
-        };
-        let droit = self.atelier.droit(fiche.item).ok();
-        let permis = matches!(droit, Some(Droit::Proprietaire | Droit::Contributeur));
-        if permis && droit != avant {
+        }
+        let droit = self.atelier.droit(fiche.item);
+        if droit.is_ok_and(Droit::permet_de_publier) {
             fiche.etat.lock().garde.refus.remove(&compte);
         }
     }

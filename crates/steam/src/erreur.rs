@@ -217,6 +217,13 @@ impl ErreurSteam {
         self
     }
 
+    pub(crate) fn selon_la_raison(mut self, raison: String) -> Self {
+        if self.code == Code::SteamRefus && raison.contains("Access Denied") {
+            self.code = Code::SteamAcces;
+        }
+        self.avec_technique(raison)
+    }
+
     pub fn avec_technique(mut self, texte: impl Into<String>) -> Self {
         self.technique = Some(texte.into());
         self

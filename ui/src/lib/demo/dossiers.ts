@@ -84,6 +84,12 @@ export const dossiers = {
       for (const f of suivis())
         if (id && dossier && f.c.dossier === dossier && f.c.id !== id)
           throw PANNES.dossierPris(nomDuDossier(dossier))
+    const cites = new Set(liens.map((l) => l.dossier))
+    for (const { id, dossier } of liens) {
+      const c = id && dossier && !monde.premier ? fiche(id).c : null
+      const quitte = c?.dossier && c.etat !== 'dossier_absent' ? c.dossier : null
+      if (quitte && !cites.has(quitte)) throw PANNES.lienPris(nomDuDossier(quitte))
+    }
     for (const { id, dossier, ignore } of liens) {
       if (!id && dossier) monde.ignores[ignore ? 'add' : 'delete'](dossier)
       if (!id) continue

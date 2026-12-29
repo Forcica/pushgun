@@ -175,6 +175,35 @@ fn erreurs_definitives_sans_nouvel_essai() {
 }
 
 #[test]
+fn la_raison_de_steam_est_dite() {
+    for (raison, code, essais) in [
+        (
+            "Failed to initialize build on server (Access Denied)",
+            Code::SteamAcces,
+            1,
+        ),
+        (
+            "Failed starting to upload (No Connection)",
+            Code::SteamRefus,
+            2,
+        ),
+    ] {
+        let b = banc_avec(Reglages {
+            raison_du_refus: Some(raison.into()),
+            ..Reglages::default()
+        });
+        for passage in 1..=2 {
+            let refus = Panne::nouvelle(Operation::Publier, 3, Effet::Resultat(2));
+            b.lina.programmer(refus.au_passage(passage));
+        }
+        let e = b.publier(&b.envoi("v2")).0.unwrap_err();
+        assert_eq!((e.code, e.numero, e.essais), (code, Some(2), essais));
+        assert_eq!(e.technique.as_deref(), Some(raison));
+        assert_eq!(b.versions(), 1);
+    }
+}
+
+#[test]
 fn trois_essais_puis_abandon() {
     let b = banc();
     for i in 1..=4 {

@@ -88,6 +88,8 @@ pub struct Reglages {
     pub fermeture_bloquee: bool,
     #[serde(default)]
     pub a_l_heure: bool,
+    #[serde(default)]
+    pub raison_du_refus: Option<String>,
 }
 
 impl Default for Reglages {
@@ -106,6 +108,7 @@ impl Default for Reglages {
             page_change_la_date: false,
             fermeture_bloquee: false,
             a_l_heure: false,
+            raison_du_refus: None,
         }
     }
 }

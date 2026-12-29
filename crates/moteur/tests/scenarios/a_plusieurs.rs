@@ -1,7 +1,7 @@
 use crate::commun::*;
 use coeur::types::{Choix, Etat, Garder, Phase, Sens};
 use std::fs;
-use steam::demo::{HUGO, OMAR};
+use steam::demo::{HUGO, LINA, OMAR};
 use steam::simule::{Effet, Operation, Panne, PublicationSimulee, Reglages as Simulation};
 
 tests! {
@@ -10,6 +10,37 @@ tests! {
     publie_par_un_autre_pendant_l_envoi
     deux_envois_au_meme_moment
     version_d_un_autre_outil
+    invitation_acceptee_apres_un_refus
+}
+
+fn invitation_acceptee_apres_un_refus() {
+    let b = Banc::installe();
+    let chez_hugo = |contributeurs: &[u64]| {
+        let contributeurs = contributeurs.to_vec();
+        b.demo
+            .atelier
+            .modifier_item(b.item_id(8), |i| {
+                i.proprietaire = HUGO;
+                i.contributeurs = contributeurs;
+            })
+            .unwrap();
+    };
+    chez_hugo(&[]);
+    let m = b.ouvrir();
+    b.ecrire(8, "models/anims/neuve.mdl", b"IDST neuve");
+    m.verifier(None).unwrap();
+    m.publier(vec![b.demande(8, "Trop tôt")]).unwrap();
+    let refus = b.attendre(&m).pop().unwrap().erreur.unwrap();
+    assert_eq!(refus.code, "steam_acces");
+    assert!(!b.content(&m, 8).peut_publier);
+
+    chez_hugo(&[LINA]);
+    m.verifier(None).unwrap();
+    assert!(b.content(&m, 8).peut_publier);
+    m.publier(vec![b.demande(8, "Invitation acceptée")])
+        .unwrap();
+    assert_eq!(b.attendre(&m).pop().unwrap().phase, Phase::Fini);
+    m.fermer();
 }
 
 fn conflit_puis_choix() {

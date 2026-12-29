@@ -1,10 +1,13 @@
 use crate::accord::{retenir, verifier_choix, Montre, Sujet};
+use crate::distants::dossier_libre;
 use crate::erreurs::{self, arret_de_steam, Arret};
 use crate::fiche::{Comparee, EnLigneConnu, Etabli, Fiche, GmaConnu, Lu};
 use crate::file::{Cle, Frein, Voie};
 use crate::lectures::Lectures;
+use crate::liens::{contient, contient_des_contents};
 use crate::verifier::noter_liste;
 use crate::Moteur;
+use coeur::addons::est_un_addon;
 use coeur::comparer::{Comparaison, Reponse};
 use coeur::gma::Gma;
 use coeur::parcours::Inventaire;
@@ -23,7 +26,7 @@ const POURSUITES: u32 = 3;
 // ─── Commandes ───────────────────────────────────────────────────────────────────────────────────
 
 impl Moteur {
-    pub fn recuperer(&self, ids: Vec<Id>) -> Resultat<()> {
+    pub fn recuperer(self: &Arc<Self>, ids: Vec<Id>) -> Resultat<()> {
         let _geste = self.exiger_ecriture()?;
         self.attendre_depart();
         self.exiger_steam()?;
@@ -33,6 +36,8 @@ impl Moteur {
             let fiche = self.fiche(&id)?;
             if self.occupe(&id) {
                 en_travaux |= self.file.occupe(&id, Sens::Publier);
+            } else if let Some(neuf) = self.dossier_a_part(&fiche) {
+                self.preparer_dossier(&id, &neuf.display().to_string())?;
             } else {
                 let version = fiche.etat.lock().numero_en_ligne();
                 demandes.push((id, Sens::Recuperer, version));
@@ -44,6 +49,20 @@ impl Moteur {
             return Err(erreurs::content_occupe());
         }
         Ok(())
+    }
+
+    fn dossier_a_part(&self, fiche: &Fiche) -> Option<PathBuf> {
+        let commun = fiche.dossier();
+        let partage = contient_des_contents(&commun)
+            || !est_un_addon(&commun)
+                && self
+                    .toutes()
+                    .iter()
+                    .any(|f| f.id != fiche.id && contient(&commun, &f.dossier()));
+        let titre = fiche.content().titre_workshop;
+        partage
+            .then(|| dossier_libre(&commun, &titre, &fiche.id))
+            .flatten()
     }
 
     pub fn comparer(&self, ids: Vec<Id>) -> Resultat<()> {

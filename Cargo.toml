@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/coeur", "crates/steam", "crates/moteur", "crates/mcp", "src-tauri"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 license = "GPL-3.0-only"
 publish = false

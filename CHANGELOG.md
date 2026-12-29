@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+- You can always choose another folder for a content pack, even when the old one still holds other content packs.
+- A download into a folder that holds other content packs now goes into its own folder.
+- When Steam refuses an upload, the reason that Steam wrote is shown.
+- When your account is not a contributor yet, the message says so. You can publish as soon as you accept the invitation.
+
 ## 0.6.0
 
 First public version.

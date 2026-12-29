@@ -127,7 +127,9 @@ Rien ne se supprime sur le Workshop. Le numéro de la page est retenu dès que S
 
 À la première comparaison, si moins d'un chemin sur dix est commun aux deux côtés (10 fichiers au moins de chaque côté), la tâche s'arrête avec `lien_douteux`. Rien ne change, rien ne peut partir. Lier de nouveau le même item confirme le lien.
 
-Un Content déjà lié ne change pas de dossier en silence : `enregistrer_liens` répond `lien_deja_pris` si son dossier est toujours là, dans un des dossiers des réglages, et que la demande n'en parle pas.
+Un Content déjà lié ne change pas de dossier en silence : `enregistrer_liens` répond `lien_deja_pris` si son dossier est toujours là, dans un des dossiers des réglages, que c'est un Content (`addon.json`, ou un dossier que GMod lit), et que la demande n'en parle pas. « Choisir son dossier » cite toujours l'ancien : ce choix n'est jamais refusé pour cette raison.
+
+Un dossier qui contient d'autres Contents ne peut pas en devenir un : `enregistrer_liens` répond `dossier_commun`. Si un Content y est déjà lié, parce que le dossier était vide au départ, le téléchargement le range dans son propre sous-dossier.
 
 ## Reconnaître un dossier
 

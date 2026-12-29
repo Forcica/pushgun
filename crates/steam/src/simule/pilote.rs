@@ -366,6 +366,10 @@ impl Pilote for PiloteSimule {
         Ok((appel, poignee))
     }
 
+    fn raison_du_refus(&self, _: Id) -> Option<String> {
+        self.monde.lock().reglages.raison_du_refus.clone()
+    }
+
     fn avancement_envoi(&self, poignee: Poignee) -> AvancementEnvoi {
         let Some(EnvoiSimule { travail, .. }) = self.envois.get(&poignee) else {
             return AvancementEnvoi {

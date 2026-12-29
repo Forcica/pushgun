@@ -1,6 +1,6 @@
 import { SvelteSet } from 'svelte/reactivity'
 import type { Application } from '../application.svelte'
-import { estDans, nomDuDossier } from '../chemins'
+import { estDans, memeDossier, nomDuDossier } from '../chemins'
 import { enErreur } from '../erreur'
 import { garder } from '../memoire'
 import { t } from '../textes'
@@ -74,9 +74,14 @@ export class Dossiers {
 
   // ─── Relier ────────────────────────────────────────────────────────────────────────────────────
 
-  private async lier(lien: Pick<LienPropose, 'dossier' | 'id' | 'nom'> & Partial<LienPropose>) {
+  private async lier(
+    lien: Pick<LienPropose, 'dossier' | 'id' | 'nom'> & Partial<LienPropose>,
+    quitte: string | null = null,
+  ) {
+    const ancien = quitte && { dossier: quitte, id: null, nom: nomDuDossier(quitte) }
+    const liens = ancien ? [ancien, lien] : [lien]
     await this.enLisant('ajout', async () => {
-      await this.app.moteur.enregistrerLiens([{ ...SANS_DETAILS, ...lien }])
+      await this.app.moteur.enregistrerLiens(liens.map((l) => ({ ...SANS_DETAILS, ...l })))
       await this.app.contents.relire()
     })
   }
@@ -92,10 +97,16 @@ export class Dossiers {
     taches.refus.delete(id)
     this.liaisons.add(id)
     try {
-      const lignes = await this.proposer([dossier])
-      const ligne = lignes.find((l) => l.dossier && estDans(dossier, l.dossier))
+      const lus = await this.proposer([dossier])
+      const lignes = lus.filter((l) => l.dossier && estDans(dossier, l.dossier))
+      const ligne =
+        lignes.find((l) => memeDossier(l.dossier!, dossier)) ??
+        lignes.find((l) => l.id === id) ??
+        (lignes.length === 1 ? lignes[0] : undefined)
       const nom = c.titreWorkshop || c.complet
-      await this.lier({ ...ligne, dossier: ligne?.dossier ?? dossier, id, nom })
+      const choisi = ligne?.dossier ?? dossier
+      const quitte = c.dossier && !memeDossier(c.dossier, choisi) ? c.dossier : null
+      await this.lier({ ...ligne, dossier: choisi, id, nom }, quitte)
     } catch (cause) {
       taches.refus.set(id, enErreur(cause))
     } finally {

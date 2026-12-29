@@ -378,6 +378,12 @@ pub enum Droit {
     Inconnu,
 }
 
+impl Droit {
+    pub fn permet_de_publier(self) -> bool {
+        matches!(self, Droit::Proprietaire | Droit::Contributeur)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Adresses {

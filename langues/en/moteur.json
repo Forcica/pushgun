@@ -24,6 +24,10 @@
       "titre": "There is no content pack in this folder",
       "detail": "A content pack has a materials, models, sound, maps, particles or resource folder. Choose the content pack, or the folder that holds your content packs."
     },
+    "dossier_commun": {
+      "titre": "This folder holds other content packs",
+      "detail": "Open it, then choose the folder of this content pack."
+    },
     "dossier_occupe": {
       "titre": "This folder is not empty",
       "detail": "Choose an empty folder, or another name."
@@ -294,7 +298,7 @@
     },
     "steam_acces": {
       "titre": "Steam denies access to “{nom}”",
-      "detail": "Your account is not allowed to publish this content pack. Ask its owner to add you as a contributor."
+      "detail": "Your account is not allowed to publish this content pack. Ask its owner to add you as a contributor. Already added? Accept the invitation on its Workshop page."
     },
     "steam_acces_lecture": {
       "titre": "Steam denies access to “{nom}”",

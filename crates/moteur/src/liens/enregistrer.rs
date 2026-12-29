@@ -1,4 +1,4 @@
-use super::meme_chemin;
+use super::{contient_des_contents, meme_chemin};
 use crate::distants::dossier_libre;
 use crate::erreurs::{self};
 use crate::fiche::Fiche;
@@ -6,6 +6,7 @@ use crate::lectures::Annonceur;
 use crate::noms::nom_du_dossier;
 use crate::reglages::Lien;
 use crate::{dossier_de, noms, stockage, Moteur};
+use coeur::addons::est_un_addon;
 use coeur::types::{Etat, Id, LienPropose};
 use coeur::{Erreur, Resultat, Suivi};
 use std::fs;
@@ -50,6 +51,7 @@ impl Moteur {
         }
         self.refuser_doublons(&voulus)?;
         self.refuser_de_deplacer(&voulus, &cites)?;
+        self.refuser_un_dossier_commun(&voulus)?;
         for (id, dossier, _) in &voulus {
             let change = self
                 .fiche(id)
@@ -157,9 +159,22 @@ impl Moteur {
             let ancien = fiche.dossier();
             let reste = !meme_chemin(&ancien, dossier)
                 && !cites.iter().any(|c| meme_chemin(c, &ancien))
-                && self.est_en_place(&ancien);
+                && self.est_en_place(&ancien)
+                && est_un_addon(&ancien);
             if reste {
                 return Err(erreurs::lien_deja_pris(&nom_du_dossier(&ancien)));
+            }
+        }
+        Ok(())
+    }
+
+    fn refuser_un_dossier_commun(&self, voulus: &[(Id, PathBuf, String)]) -> Resultat<()> {
+        for (id, dossier, _) in voulus {
+            let deja = self
+                .fiche(id)
+                .is_ok_and(|f| meme_chemin(&f.dossier(), dossier));
+            if !deja && contient_des_contents(dossier) {
+                return Err(Erreur::simple("dossier_commun"));
             }
         }
         Ok(())

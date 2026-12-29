@@ -26,6 +26,7 @@ pub const CODES: &[(&str, &[&str], Action)] = &[
     ("racine_absente", &["dossier"], Action::ChoisirDossier),
     ("aucun_dossier", &[], Action::ChoisirDossier),
     ("pas_de_content", &[], Action::ChoisirDossier),
+    ("dossier_commun", &[], Action::ChoisirDossier),
     ("dossier_occupe", &[], Action::ChoisirDossier),
     ("dossier_vide", &[], Action::Recuperer),
     ("dossier_change", &[], Action::Reessayer),

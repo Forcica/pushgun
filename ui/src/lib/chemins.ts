@@ -17,6 +17,8 @@ export function estDans(parent: string, chemin: string): boolean {
   return net(chemin).startsWith(net(parent))
 }
 
+export const memeDossier = (a: string, b: string): boolean => estDans(a, b) && estDans(b, a)
+
 const INTERDITS = /[<>:"/\\|?*\p{Cc}]|^[ ._-]|[ ._-]$|^(?:con|prn|aux|nul|com.|lpt.)(?:\.|$)/iu
 
 export const nomPourWindows = (titre: string): string | null =>

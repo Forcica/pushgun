@@ -6,6 +6,7 @@ use crate::images::LectureEnCours;
 use crate::noms::{self, nom_du_dossier};
 use crate::reconnaitre::{associer, Chemins, Dossier, Indices, Item};
 use crate::Moteur;
+use coeur::addons::{addons_de, est_un_addon};
 use coeur::types::{AvancementDossiers, Etat, LienPropose, OrigineLien, PartDeType};
 use coeur::Resultat;
 use std::collections::{HashMap, HashSet};
@@ -258,6 +259,11 @@ pub(crate) fn meme_chemin(a: &Path, b: &Path) -> bool {
         }
     };
     propre(a) == propre(b)
+}
+
+pub(crate) fn contient_des_contents(dossier: &Path) -> bool {
+    !est_un_addon(dossier)
+        && addons_de(dossier).is_ok_and(|a| a.iter().any(|a| !meme_chemin(a, dossier)))
 }
 
 pub(crate) fn contient(dossier: &Path, chemin: &Path) -> bool {
