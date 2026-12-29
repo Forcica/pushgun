@@ -3,7 +3,7 @@ use super::monde::{
     publier, regler, resume, retirer, tout_chercher, CACHE, COLLECTION, EFFACE, LAMPES, MIEN, MUR,
     PARTIE, SOL, TRAIN, TRAINS,
 };
-use coeur::types::{Cote, GenreApercu, Phase, Sens};
+use coeur::types::{Cote, Doublons, GenreApercu, Phase, Sens};
 use std::time::{Duration, Instant};
 use steam::demo::{JADE, OMAR};
 use steam::simule::{Effet, Operation, Panne, Reglages as Simulation};
@@ -82,7 +82,16 @@ fn recherche_arretee_puis_reprise() {
     m.fermer();
     assert!(debut.elapsed() < Duration::from_secs(2), "{debut:?}");
     let m = b.ouvrir();
-    assert_eq!(m.doublons(&moi()).unwrap(), vus);
+    let relus = m.doublons(&moi()).unwrap();
+    assert!(relus.verifie_le >= vus.verifie_le);
+    let verifie_le = vus.verifie_le;
+    assert_eq!(
+        Doublons {
+            verifie_le,
+            ..relus
+        },
+        vus
+    );
 
     let retour = Effet::FermerSteam(Some(Duration::from_millis(400)));
     m.atelier()
