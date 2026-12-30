@@ -73,7 +73,8 @@ Bloquants, à faire depuis un fil de travail. Seuls `etat` et `derniere_erreur` 
 | `steam_delai` | 16, ou aucune réponse | 3 |
 | `steam_indisponible` | 10, 20, 22, 32, 37, 38, 44, 55, 76, 80, 131 | 3 |
 | `steam_limite` | 25, 95 | 1 |
-| `steam_verrou` | 33 | 3 |
+| `steam_verrou` | 33 pendant un envoi | 3 |
+| `steam_verrou_jeu` | 33 pendant un téléchargement : le jeu ouvert tient le `.gma`, Steam ne peut pas le remplacer (« File locked » dans son journal) | 3 |
 | `steam_frequence` | 84, 87, 96, 108 | 1 |
 | `steam_introuvable` | 9, 42, 86 | 1 |
 | `steam_compte` | 17, 26, 43, 45, 69, 73, 82, 83, 105, 112, 114, 116, 118, 123 | 1 |

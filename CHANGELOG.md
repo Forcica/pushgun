@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- When Garry's Mod is open and blocks a download, the message says so.
+
 ## 0.7.0
 
 - Discord: use one webhook for all your content packs, or different ones for the packs that you choose.

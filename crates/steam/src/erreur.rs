@@ -298,6 +298,7 @@ impl ErreurSteam {
             (Code::SteamAcces, _) if !envoi => "steam_acces_lecture",
             (Code::SteamLimite, _) if fiche => "image_refusee_steam",
             (Code::SteamDelai, _) if envoi => "steam_delai_envoi",
+            (Code::SteamVerrou, _) if self.pendant == Pendant::Telechargement => "steam_verrou_jeu",
             (Code::SteamRefus, _) if self.numero.is_none() => "steam_demande_ratee",
             (Code::SteamRefus, _) if envoi => "steam_refus_envoi",
             (Code::DisquePlein, _) if self.chemin.is_none() => "disque_plein_steam",

@@ -356,6 +356,10 @@
       "titre": "Steam is already processing “{nom}”",
       "detail": "Another upload is in progress, maybe from another PC. Wait a minute, then try again."
     },
+    "steam_verrou_jeu": {
+      "titre": "Garry's Mod is using “{nom}”",
+      "detail": "Steam cannot replace its file. Leave the server or close Garry's Mod, then try again. Your folder has not changed."
+    },
     "steam_frequence": {
       "titre": "Too many requests to Steam",
       "detail": "Steam is making you wait. Wait a few minutes, then try again."

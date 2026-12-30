@@ -287,7 +287,7 @@ Les phrases sont dans `langues/<langue>/moteur.json` : `erreur.<code>.titre` et 
 | `steam_delai`, `steam_indisponible`, `steam_coupe`, `steam_limite`, `steam_frequence`, `steam_lecture`, `steam_demande_ratee` | | reessayer |
 | `steam_delai_envoi` | `essais` | reessayer |
 | `steam_delai_incertain`, `steam_indisponible_incertain` : l'envoi a peut-être réussi | `nom` | ouvrir_page |
-| `steam_pas_a_jour`, `steam_verrou` | `nom` | reessayer |
+| `steam_pas_a_jour`, `steam_verrou`, `steam_verrou_jeu` | `nom` | reessayer |
 | `steam_refus`, `steam_refus_envoi` | `numero` (code `EResult`) | reessayer |
 | `fiche_incertaine` : la fiche a peut-être changé | | reessayer |
 | `image_refusee`, `image_refusee_steam` | | aucune |

@@ -122,6 +122,7 @@ pub const CODES: &[(&str, &[&str], Action)] = &[
     ("steam_indisponible_incertain", &["nom"], Action::OuvrirPage),
     ("steam_pas_a_jour", &["nom"], Action::Reessayer),
     ("steam_verrou", &["nom"], Action::Reessayer),
+    ("steam_verrou_jeu", &["nom"], Action::Reessayer),
     ("steam_refus", &["numero"], Action::Reessayer),
     ("steam_refus_envoi", &["numero"], Action::Reessayer),
     ("fiche_incertaine", &[], Action::Reessayer),

@@ -356,6 +356,10 @@
       "titre": "Steam traite déjà « {nom} »",
       "detail": "Un autre envoi est en cours, peut-être depuis un autre PC. Attends une minute, puis réessaie."
     },
+    "steam_verrou_jeu": {
+      "titre": "Garry's Mod utilise « {nom} »",
+      "detail": "Steam ne peut pas remplacer son fichier. Quitte le serveur ou ferme Garry's Mod, puis réessaie. Ton dossier n'a pas changé."
+    },
     "steam_frequence": {
       "titre": "Trop de demandes à Steam",
       "detail": "Steam te fait patienter. Attends quelques minutes, puis réessaie."

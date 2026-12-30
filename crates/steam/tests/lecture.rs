@@ -339,6 +339,22 @@ fn pannes_de_telechargement() {
 }
 
 #[test]
+fn le_jeu_ouvert_garde_son_fichier() {
+    let b = banc();
+    b.panne(Operation::Telecharger, 3, Effet::Resultat(33));
+    let e = telecharger(&b.lina, ID).unwrap_err();
+    assert_eq!(
+        (e.code, e.phrase()),
+        (Code::SteamVerrou, "steam_verrou_jeu")
+    );
+
+    let b = banc();
+    b.panne(Operation::Publier, 3, Effet::Resultat(33));
+    let e = b.lina.publier(&b.envoi("v2"), &mut |_| {}).unwrap_err();
+    assert_eq!(e.phrase(), "steam_verrou");
+}
+
+#[test]
 fn telechargement_fini_sans_reponse() {
     let b = banc();
     b.panne(Operation::Telecharger, 1, Effet::ReponsePerdue);
